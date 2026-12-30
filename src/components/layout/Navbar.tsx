@@ -12,7 +12,7 @@ const links = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Work", href: "#work" },
-  { label: "Secret", href: "#secret" },
+  { label: "Secret", href: "/secret" },
 ];
 
 function AnimatedText({ text }: { text: string }) {

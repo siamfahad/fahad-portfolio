@@ -70,7 +70,6 @@ export default function About() {
         {/* Section identification */}
         <div className="flex items-center justify-between pb-5 text-[10px] uppercase tracking-[0.25em] text-[#B6A28D] md:text-xs">
           <span>01 / About me</span>
-          <span>Personal Profile</span>
         </div>
 
         {/* Horizontal divider */}
