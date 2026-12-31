@@ -579,7 +579,7 @@ export default function DashboardPage() {
     { name: "Overview", icon: LayoutDashboard },
     { name: "Projects", icon: FolderKanban },
     { name: "Media library", icon: Images },
-    ...["Experience","Education","Skills","Resume","Inquiries","Profile & SEO"].map(name=>({name,icon:FileText})),
+    ...["Experience","Education","Skills","Resume","Inquiries","Ask Siam","Profile & SEO"].map(name=>({name,icon:FileText})),
   ];
 
   if (loading) {

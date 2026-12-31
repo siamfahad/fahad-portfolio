@@ -1,3 +1,4 @@
+import type { AssistantQA } from "./assistant-knowledge";
 export const defaultExperience = [
   {
     id:"provincial",website:true,resume:true,logo:"/logos/provincial.webp",company: "Provincial Store Fixtures Ltd.", role: "Edgebander Operator", department: "Permanent full-time",
@@ -36,6 +37,7 @@ export const defaultPortfolio = {
   experience:defaultExperience,
   education:[{id:"niagara",institution:"Niagara College",qualification:"College Diploma in Computer Programming and Database Analyst",dates:"September 2023 – August 2025",logo:"/logos/niagara.webp",description:"Alumni",website:true,resume:true}],
   skills:["TypeScript","JavaScript","React","Next.js","Tailwind CSS","Firebase","Firestore","Git","GitHub","CNC Operation","G-code","Biesse bSolid","Edgebanding"],
+  assistantQA:[] as AssistantQA[],
   resume:{url:"",includeProjects:true},
   seo:{title:"Fahad Hasan Siam | Software Development & Manufacturing",description:"Software developer and manufacturing professional in Toronto. Discover CAD/CAM, full-stack web applications, technical projects and professional experience."}
 };

@@ -2,10 +2,10 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
-import { useEffect, useRef } from "react";
-import { Group, MathUtils, Mesh } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { Group, MathUtils, CanvasTexture, SRGBColorSpace } from "three";
 
-type Props = { running: boolean; report: (state: "live" | "fallback") => void };
+type Props = { running: boolean; openChat:()=>void; preview:string; report: (state: "live" | "fallback") => void };
 const violet = "#a469ff", lavender = "#e3cfff", ink = "#201135", gold = "#ffd38e";
 const code = ["#b98dff", "#79ecd1", "#f9cf88", "#d7b8ff", "#9e7ce9"];
 
@@ -27,8 +27,27 @@ function CodeScreen({position,rotation=[0,0,0],scale=1}: {position:[number,numbe
   </group>;
 }
 
-function Workstation({report}: {report:Props["report"]}) {
-  const rig=useRef<Group>(null),head=useRef<Group>(null),left=useRef<Group>(null),right=useRef<Group>(null),panels=useRef<Group>(null),orbit=useRef<Group>(null),cursor=useRef<Mesh>(null);
+function ChatScreen({preview}:{preview:string}){
+ const texture=useMemo(()=>{
+  const canvas=document.createElement("canvas");canvas.width=960;canvas.height=560;
+  const ctx=canvas.getContext("2d");if(!ctx)return null;
+  const round=(x:number,y:number,w:number,h:number,r:number,color:string)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=color;ctx.fill()};
+  const text=(value:string,x:number,y:number,size:number,color:string,bold=false)=>{ctx.font=(bold?"700 ":"500 ")+size+"px Arial, sans-serif";ctx.fillStyle=color;ctx.fillText(value,x,y)};
+  round(0,0,960,560,22,"#170d2a");round(31,32,23,23,12,"#bb85ff");text("Ask Siam",73,62,55,"#f9efff",true);
+  round(32,105,896,273,27,"#352049");
+  const words=(preview||"Hey! Ask me about Siam’s projects, skills or experience.").split(/\s+/);let line="",lines:string[]=[];
+  ctx.font="500 43px Arial, sans-serif";
+  for(const w of words){const next=line?line+" "+w:w;if(ctx.measureText(next).width>824&&line){lines.push(line);line=w}else line=next}
+  if(line)lines.push(line);if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].slice(0,Math.max(0,lines[3].length-2))+"…"}
+  lines.forEach((l,i)=>text(l,64,164+i*51,43,"#eedaff"));
+  round(32,411,896,113,25,"#553376");round(38,417,884,101,21,"#211136");text("Ask about Siam…",61,479,40,"#cfb4f1");round(792,428,112,80,20,"#8650d0");text("➤",824,483,44,"#ffffff",true);
+  const t=new CanvasTexture(canvas);t.colorSpace=SRGBColorSpace;return t;
+ },[preview]);
+ useEffect(()=>()=>texture?.dispose(),[texture]);
+ return texture?<mesh position={[0,0,.115]}><planeGeometry args={[1.97,1.15]}/><meshBasicMaterial map={texture} toneMapped={false}/></mesh>:null;
+}
+function Workstation({report,openChat,preview}: Pick<Props,"report"|"openChat"|"preview">) {
+  const rig=useRef<Group>(null),head=useRef<Group>(null),left=useRef<Group>(null),right=useRef<Group>(null),panels=useRef<Group>(null),orbit=useRef<Group>(null);
   const tick=useRef(0),reported=useRef(false);
   const gl=useThree(s=>s.gl);
   useEffect(()=>{
@@ -45,7 +64,6 @@ function Workstation({report}: {report:Props["report"]}) {
     if(right.current)right.current.rotation.x=-.24+Math.cos(t*8)*.12;
     if(panels.current){panels.current.position.y=Math.sin(t*1.5)*.12;panels.current.rotation.z=Math.sin(t*.8)*.025}
     if(orbit.current)orbit.current.rotation.y=t*.38;
-    if(cursor.current)cursor.current.visible=Math.floor(t*3)%2===0;
     if(!reported.current){reported.current=true;requestAnimationFrame(()=>report("live"))}
   });
   return <group ref={rig} position={[0,-.18,0]}>
@@ -75,8 +93,11 @@ function Workstation({report}: {report:Props["report"]}) {
     <group position={[.85,.06,.16]} rotation={[0,-.16,0]}>
       <Box size={[.22,.56,.19]} position={[0,-.41,-.17]} color="#53367f"/>
       <Box size={[.65,.085,.43]} position={[0,-.56,-.12]} color="#49316b"/>
-      <CodeScreen position={[0,.35,0]}/>
-      <mesh ref={cursor} position={[.48,.13,.12]}><boxGeometry args={[.025,.065,.015]}/><meshBasicMaterial color="#f5e8ff"/></mesh>
+      <group position={[0,.35,0]} onPointerOver={()=>{document.body.style.cursor="pointer"}} onPointerOut={()=>{document.body.style.cursor=""}} onClick={e=>{e.stopPropagation();document.body.style.cursor="";openChat()}}>
+       <Box size={[2.18,1.36,.14]} position={[0,0,0]} color="#8050c2" round={.1}/>
+       <Box size={[2.01,1.19,.04]} position={[0,0,.085]} color="#140d29"/>
+       <ChatScreen preview={preview}/>
+      </group>
     </group>
     <Box size={[1.18,.085,.44]} position={[.16,-.56,.93]} color="#301e4a"/>
     {Array.from({length:21},(_,i)=><mesh key={i} position={[-.32+(i%7)*.15,-.505,.8+Math.floor(i/7)*.11]}><boxGeometry args={[.105,.033,.072]}/><meshBasicMaterial color={i%7===0?gold:"#8e75bc"}/></mesh>)}
@@ -95,13 +116,13 @@ function Workstation({report}: {report:Props["report"]}) {
     </group>
   </group>;
 }
-export default function DeveloperScene({running,report}:Props) {
+export default function DeveloperScene({running,report,openChat,preview}:Props) {
   return <Canvas fallback={<span>WebGL canvas is unavailable.</span>} camera={{position:[3.55,2.7,7.7],fov:43,near:.1,far:60}} dpr={[1,1.5]} frameloop={running?"always":"demand"} gl={{antialias:true,alpha:true,powerPreference:"high-performance"}} onCreated={({camera})=>camera.lookAt(0,.1,0)}>
     <ambientLight intensity={1.35}/>
     <hemisphereLight args={["#f6eaff","#38216b",1.8]}/>
     <directionalLight position={[4,5,5]} intensity={3.2} color="#f6e8ff"/>
     <pointLight position={[-3,2,1]} intensity={15} color="#b65cff" distance={9}/>
     <pointLight position={[3,.5,-3]} intensity={12} color="#835dff" distance={8}/>
-    <Workstation report={report}/>
+    <Workstation report={report} openChat={openChat} preview={preview}/>
   </Canvas>;
 }
