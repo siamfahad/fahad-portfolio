@@ -86,3 +86,34 @@ img {
     width: calc(100% - 40px);
   }
 }
+
+/* Editorial career timeline: same palette as the existing portfolio. */
+body { font-family: var(--font-geist-sans), system-ui, sans-serif; }
+section[id] { scroll-margin-top: 85px; }
+:focus-visible { outline: 2px solid #dfbc90; outline-offset: 4px; }
+.career-section { background: #151310; color: #e0d2bf; }
+.career-kicker { color: #b6a28d; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem; }
+.career-heading { font-size: clamp(2.7rem, 7vw, 6rem); line-height: .98; letter-spacing: -.065em; font-weight: 500; }
+.career-heading em { font-family: Georgia, serif; font-weight: 400; color: #b6a28d; }
+.career-timeline { display: grid; gap: 1.25rem; position: relative; }
+.career-timeline::before { content: ""; position: absolute; width: 1px; background: #b6a28d40; left: 24px; top: 24px; bottom: 24px; }
+.career-entry { position: relative; display: grid; grid-template-columns: 49px minmax(0,1fr); gap: 1rem; align-items: start; }
+.career-marker { display: grid; place-items: center; width: 49px; height: 49px; border: 1px solid #b6a28d50; background: #262019; border-radius: 50%; z-index: 1; color: #e0d2bf; }
+.career-card { border: 1px solid #b6a28d30; background: #1c1814; border-radius: 16px; padding: clamp(1rem,3vw,2rem); min-width: 0; }
+.career-card-main { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.career-card-main > div { flex: 1 1 340px; }
+.career-machine { width: min(100%, 270px); margin: 0; background: #252019; border-radius: 10px; padding: 10px; }
+.career-machine img { max-height: 150px; }
+.career-machine figcaption { text-align: center; font-size: .7rem; color: #b6a28d; margin-top: .5rem; }
+.career-details { margin-top: 1.5rem; border-top: 1px solid #b6a28d30; padding-top: 1rem; }
+.career-details summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: .875rem; min-height: 44px; list-style: none; }
+.career-details summary::-webkit-details-marker { display: none; }
+.career-details summary svg { transition: transform .2s ease; }
+.career-details[open] summary svg { transform: rotate(180deg); }
+.career-duties { display: grid; gap: .8rem; margin-top: 1rem; }
+.career-duties li { display: flex; gap: .5rem; color: #c4b6a5; font-size: .875rem; line-height: 1.65; }
+.career-duties svg { flex-shrink: 0; margin-top: .3rem; color: #b6a28d; }
+.career-skill { border: 1px solid #b6a28d40; border-radius: 30px; color: #d5c5b0; padding: .4rem .7rem; font-size: .75rem; }
+@media (min-width: 900px) { .career-duties { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 480px) { .career-entry { grid-template-columns: 32px minmax(0,1fr); gap: .65rem; } .career-timeline::before { left: 16px; } .career-marker { width: 32px; height: 32px; } .career-marker svg { width: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -1,5 +1,6 @@
 
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -7,7 +8,6 @@ import { createPortal } from "react-dom";
 import {
   motion,
   AnimatePresence,
-  useReducedMotion,
 } from "framer-motion";
 
 import {

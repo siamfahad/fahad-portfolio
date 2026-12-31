@@ -1,19 +1,19 @@
 
 import "server-only";
 
-import { db } from "@/lib/firebase";
+import { getDb } from "@/lib/firebase";
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000;
 const LOCKOUT_MS = 30 * 60 * 1000;
 
-const ref = db
+const ref = () => getDb()
   .collection("_security")
   .doc("admin_login");
 
 export async function reserveLoginAttempt() {
-  return db.runTransaction(async (transaction) => {
-    const snapshot = await transaction.get(ref);
+  return getDb().runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(ref());
     const data = snapshot.data();
 
     const now = Date.now();
@@ -52,7 +52,7 @@ export async function reserveLoginAttempt() {
         ? now + LOCKOUT_MS
         : 0;
 
-    transaction.set(ref, {
+    transaction.set(ref(), {
       attempts,
       windowStart,
       lockedUntil: newLockedUntil,
@@ -71,5 +71,5 @@ export async function reserveLoginAttempt() {
 }
 
 export async function resetLoginAttempts() {
-  await ref.delete();
+  await ref().delete();
 }

@@ -1,8 +1,9 @@
 
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 import { ReactLenis } from "lenis/react";
-import { useReducedMotion } from "framer-motion";
+
 import type { ReactNode } from "react";
 
 import "lenis/dist/lenis.css";

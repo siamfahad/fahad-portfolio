@@ -1,8 +1,9 @@
 
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import LightTrail from "@/components/animations/LightTrail";
 
 function CinematicText({
@@ -50,8 +51,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#151310]"
+      className="relative isolate flex min-h-[max(620px,80svh)] md:min-h-[max(680px,88svh)] items-center justify-center overflow-hidden bg-[#151310]"
     >
+      <h1 className="sr-only">Fahad Siam — Software Developer and Manufacturing Professional</h1>
       {/* Cinematic background image */}
       <motion.div
         initial={{
@@ -72,7 +74,7 @@ export default function Hero() {
           src="/hero-cover.webp"
           alt="Software development and precision woodworking"
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -103,7 +105,7 @@ export default function Hero() {
       />
 
       {/* Animated flowing light streaks */}
-      <LightTrail />
+      <div className="hidden md:block"><LightTrail /></div>
 
       {/* Main cinematic typography */}
       <div className="relative z-10 flex flex-col items-center px-6 text-center text-[#E0D2BF]">

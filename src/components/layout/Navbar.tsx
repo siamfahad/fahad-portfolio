@@ -2,7 +2,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import AnimatedName from "@/components/animations/AnimatedName";
 import LiveClock from "@/components/ui/LiveClock";
@@ -72,6 +72,13 @@ function AnimatedText({ text }: { text: string }) {
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 90);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
     <>
@@ -92,7 +99,7 @@ export default function Navbar() {
           delay: 0.3,
           ease: "easeOut",
         }}
-        className="pointer-events-none fixed left-0 top-0 z-50 w-full text-[#D8C5AE]"
+        className={`pointer-events-none fixed left-0 top-0 z-50 w-full text-[#D8C5AE] transition-colors duration-200 ${scrolled || menuOpen ? "bg-[#151310]/95 border-b border-[#B6A28D]/15" : "bg-transparent"}`}
       >
         <nav className="relative flex items-start justify-end px-6 py-8 md:px-14 md:py-10">
 
@@ -120,7 +127,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="pointer-events-auto text-xs font-medium uppercase tracking-widest md:hidden"
+            className="pointer-events-auto min-h-11 px-2 -my-3 text-xs font-medium uppercase tracking-widest md:hidden"
           >
             <AnimatedText
               text={menuOpen ? "Close −" : "Menu +"}

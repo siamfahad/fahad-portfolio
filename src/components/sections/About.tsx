@@ -1,7 +1,8 @@
 
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import Expertise from "@/components/sections/Expertise";
 
 function RevealText({

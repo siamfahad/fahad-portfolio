@@ -1,12 +1,12 @@
 
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 import {
   motion,
   useScroll,
   useTransform,
   useSpring,
-  useReducedMotion,
 } from "framer-motion";
 
 export default function AnimatedName() {

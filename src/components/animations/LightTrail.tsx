@@ -1,8 +1,9 @@
 
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-import { useId } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useId, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
 const trails = [
   {
@@ -52,15 +53,18 @@ const trails = [
 export default function LightTrail() {
   const reduceMotion = useReducedMotion();
   const glowId = useId();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.1 });
 
   if (reduceMotion) return null;
 
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
-      <svg
+      {inView && <svg
         viewBox="0 0 1600 900"
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full"
@@ -144,7 +148,7 @@ export default function LightTrail() {
             />
           </g>
         ))}
-      </svg>
+      </svg>}
     </div>
   );
 }

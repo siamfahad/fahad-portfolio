@@ -1,7 +1,8 @@
 
 import "server-only";
 
-import { db } from "@/lib/firebase";
+import { isWalkthroughUrl } from "@/lib/media";
+import { getDb } from "@/lib/firebase";
 import { requireAdmin } from "@/lib/auth";
 import { randomUUID } from "node:crypto";
 
@@ -23,6 +24,8 @@ export interface ProjectInput {
   githubUrl: string;
   liveUrl: string;
   coverImage: string;
+  videoUrl?: string;
+  videoCaptionsUrl?: string;
   images: ProjectImage[];
   year: string;
   featured: boolean;
@@ -36,7 +39,7 @@ export interface Project extends ProjectInput {
   updatedAt: number;
 }
 
-const projects = db.collection("projects");
+const projects = () => getDb().collection("projects");
 
 function cleanText(value: unknown, maxLength: number) {
   if (typeof value !== "string") return "";
@@ -88,20 +91,25 @@ function validateProject(input: ProjectInput): ProjectInput {
     throw new Error("Project title is required.");
   }
 
-  const slug = generateSlug(input.slug || title);
+  const slug = generateSlug(cleanText(input.slug, 100) || title);
 
   if (!slug) {
     throw new Error("Invalid project slug.");
   }
 
   const images = Array.isArray(input.images)
-    ? input.images.slice(0, 30).map((image) => ({
+    ? input.images.filter(image => image && typeof image === "object").slice(0, 30).map((image) => ({
         id: cleanText(image.id, 100) || randomUUID(),
         url: cleanUrl(image.url),
         path: cleanText(image.path, 500),
         alt: cleanText(image.alt, 300),
       }))
     : [];
+
+  const videoUrl = cleanText(input.videoUrl, 2000);
+  if (videoUrl && !isWalkthroughUrl(videoUrl)) throw new Error("Invalid URL.");
+  const videoCaptionsUrl = cleanText(input.videoCaptionsUrl, 2000);
+  if (videoCaptionsUrl && !/^\/videos\/[a-z0-9-]+\/[a-z0-9-]+\.vtt$/.test(videoCaptionsUrl)) throw new Error("Invalid URL.");
 
   return {
     title,
@@ -114,6 +122,8 @@ function validateProject(input: ProjectInput): ProjectInput {
     githubUrl: cleanUrl(input.githubUrl),
     liveUrl: cleanUrl(input.liveUrl),
     coverImage: cleanUrl(input.coverImage),
+    videoUrl,
+    videoCaptionsUrl,
     images,
     year: cleanText(input.year, 20),
     featured: input.featured === true,
@@ -126,7 +136,7 @@ function validateProject(input: ProjectInput): ProjectInput {
 
 // Public: published projects only
 export async function getPublishedProjects(): Promise<Project[]> {
-  const snapshot = await projects
+  const snapshot = await projects()
     .where("published", "==", true)
     .get();
 
@@ -142,7 +152,7 @@ export async function getPublishedProjects(): Promise<Project[]> {
 export async function getPublishedProject(
   slug: string
 ): Promise<Project | null> {
-  const snapshot = await projects
+  const snapshot = await projects()
     .where("slug", "==", slug)
     .where("published", "==", true)
     .limit(1)
@@ -162,7 +172,7 @@ export async function getPublishedProject(
 export async function getAllProjects(): Promise<Project[]> {
   await requireAdmin();
 
-  const snapshot = await projects.get();
+  const snapshot = await projects().get();
 
   return snapshot.docs
     .map((doc) => ({
@@ -178,7 +188,7 @@ export async function getProject(
 ): Promise<Project | null> {
   await requireAdmin();
 
-  const snapshot = await projects.doc(id).get();
+  const snapshot = await projects().doc(id).get();
 
   if (!snapshot.exists) return null;
 
@@ -195,7 +205,7 @@ export async function createProject(
   await requireAdmin();
 
   const data = validateProject(input);
-  const ref = projects.doc();
+  const ref = projects().doc();
   const now = Date.now();
 
   const project: Project = {
@@ -205,9 +215,9 @@ export async function createProject(
     updatedAt: now,
   };
 
-  await db.runTransaction(async (transaction) => {
+  await getDb().runTransaction(async (transaction) => {
     const existing = await transaction.get(
-      projects.where("slug", "==", data.slug).limit(1)
+      projects().where("slug", "==", data.slug).limit(1)
     );
 
     if (!existing.empty) {
@@ -227,9 +237,9 @@ export async function updateProject(
 ): Promise<Project> {
   await requireAdmin();
 
-  const ref = projects.doc(id);
+  const ref = projects().doc(id);
 
-  return db.runTransaction(async (transaction) => {
+  return getDb().runTransaction(async (transaction) => {
     const snapshot = await transaction.get(ref);
 
     if (!snapshot.exists) {
@@ -244,7 +254,7 @@ export async function updateProject(
     });
 
     const existing = await transaction.get(
-      projects.where("slug", "==", data.slug)
+      projects().where("slug", "==", data.slug)
     );
 
     if (existing.docs.some((doc) => doc.id !== id)) {
@@ -276,7 +286,7 @@ export async function setProjectPublished(
 export async function deleteProject(id: string) {
   await requireAdmin();
 
-  await projects.doc(id).delete();
+  await projects().doc(id).delete();
 
   return { success: true };
 }

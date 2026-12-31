@@ -45,6 +45,8 @@ const emptyProject: ProjectInput = {
   githubUrl: "",
   liveUrl: "",
   coverImage: "",
+  videoUrl: "",
+  videoCaptionsUrl: "",
   images: [],
   year: new Date().getFullYear().toString(),
   featured: false,
@@ -1271,6 +1273,15 @@ export default function DashboardPage() {
                     Both links are optional.
                   </p>
 
+                </section>
+
+                <section className="space-y-4 border-t border-[#B6A28D]/10 pt-8">
+                  <h3 className="text-lg font-medium">Video walkthrough</h3>
+                  <label className={labelClass} htmlFor="walkthrough">Direct MP4 / WebM URL or local path</label>
+                  <input id="walkthrough" value={form.videoUrl ?? ""} onChange={(e) => updateField("videoUrl", e.target.value)} placeholder="/videos/project-slug/walkthrough.mp4" className={inputClass}/>
+                  <p className="text-xs leading-relaxed text-[#B6A28D]">Place your local video in public/videos/project-slug/walkthrough.mp4, commit it and deploy, then enter the path here. Or use a direct HTTPS video URL. The video loads only when opened; no large files are uploaded through the admin API.</p>
+                  <label htmlFor="captions" className={labelClass}>English captions (optional)</label>
+                  <input id="captions" value={form.videoCaptionsUrl ?? ""} onChange={(e) => updateField("videoCaptionsUrl", e.target.value)} placeholder="/videos/project-slug/captions.vtt" className={inputClass}/>
                 </section>
 
                 {/* Cover image */}

@@ -94,6 +94,8 @@ export async function POST(request: NextRequest) {
       githubUrl: body.githubUrl || "",
       liveUrl: body.liveUrl || "",
       coverImage: body.coverImage || "",
+      videoUrl: body.videoUrl || "",
+      videoCaptionsUrl: body.videoCaptionsUrl || "",
       images: body.images || [],
       year: body.year || "",
       featured: body.featured === true,

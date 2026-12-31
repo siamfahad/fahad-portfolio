@@ -16,10 +16,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fahadsiam.vercel.app";
+const description = "Fahad Siam — software developer and industrial manufacturing professional in Canada. Explore web applications, CAD/CAM, CNC workflows, cabinet design and professional experience.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Fahad Siam — Software & Manufacturing",
-  description:
-    "The personal portfolio of Fahad Siam. Exploring the intersection of software development, precision manufacturing, cabinetry and technology.",
+  description,
+  authors: [{ name: "Fahad Siam", url: siteUrl }],
+  alternates: { canonical: "/" },
+  openGraph: { title: "Fahad Siam — Software & Manufacturing", description, url: siteUrl, type: "website", siteName: "Fahad Siam", images: [{ url: "/hero-cover.webp", alt: "Software development and precision woodworking" }] },
+  twitter: { card: "summary_large_image", title: "Fahad Siam — Software & Manufacturing", description, images: ["/hero-cover.webp"] },
+  robots: { index: true, follow: true },
+  icons: { icon: "/icon.svg" },
 };
 
 export default function RootLayout({

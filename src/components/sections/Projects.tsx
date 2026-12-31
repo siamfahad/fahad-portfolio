@@ -1,10 +1,11 @@
 "use client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Play, Pause } from "lucide-react";
 
 
 
 import { useEffect, useState, useRef } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -16,6 +17,7 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 
+import ProjectExtras from "./ProjectExtras";
 import type { Project } from "@/lib/projects";
 
 const technologyIcons: Record<string, string> = {
@@ -535,7 +537,7 @@ export default function Projects({
       if (event.key === "Tab") {
         const elements =
           dialogRef.current?.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), a[href], input:not([disabled]), [tabindex="0"]'
+            'button:not([disabled]), a[href], input:not([disabled]), video[controls], [tabindex="0"]'
           );
 
         if (!elements?.length) return;
@@ -923,6 +925,8 @@ export default function Projects({
                   )}
 
                 </div>
+
+                <ProjectExtras key={selected.id} project={selected} />
 
                 {/* Project information */}
                 <div className="mt-12 grid gap-12 border-t border-[#B6A28D]/15 pt-10 lg:grid-cols-[1.3fr_1fr]">
