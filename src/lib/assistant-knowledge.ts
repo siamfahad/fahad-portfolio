@@ -52,6 +52,15 @@ export function answerQuestion(raw:string,knowledge:KnowledgeEntry[],previous?:s
  // Search known skills and project feature phrases, not private data.
  const skill=byId("skills");const known=skill?.technologies?.filter(t=>tokens(t).length&&tokens(t).every(v=>q.some(w=>similar(v,w)>=.72)))??[];
  if(known.length&&(q.length===1||/\b(know|use|used|experience|work|skill|built|project|language|technology|stack)\b/.test(n))){const related=specific.filter(e=>e.technologies?.some(t=>known.includes(t)));return {text:"Siam lists "+known.join(", ")+" among his technical skills."+(related.length?" Related portfolio projects: "+related.map(e=>e.title).join(", ")+".":""),topic:"skills",links:[{label:"Explore projects",url:"#projects"}]}}
+ // Broad recruiter questions often contain extra words not present in the aliases.
+ // Keep exact project names, approved Q&A, contextual and specific skill matches above this fallback.
+ const genericIntent = /\b(programming languages?|coding languages?|technical skills?|technolog(?:y|ies)|tech stack|frameworks?|databases?|skills?|expertise)\b/.test(n) ? "skills"
+  : /\b(projects?|portfolio|applications?|apps|repositories)\b/.test(n) ? "projects"
+  : /\b(work experience|employment|career history|previous jobs?|work history)\b/.test(n) ? "experience"
+  : /\b(education|diploma|degree|qualifications?|college)\b/.test(n) ? "education"
+  : /\b(contact|collaborat(?:e|ion)|hire|email)\b/.test(n) ? "contact" : "";
+ const generic=genericIntent&&byId(genericIntent);
+ if(generic)return out(generic,true);
  const broad=specific.map(e=>({e,score:Math.max(...e.aliases.map(a=>match(q,tokens(a))))})).sort((a,b)=>b.score-a.score)[0];
  if(broad?.score>=.72&&q.length>=2)return out(broad.e,true);
  if(/^who (is|are) |^tell me about (siam|fahad)/.test(n)&&byId("profile"))return out(byId("profile")!,true);

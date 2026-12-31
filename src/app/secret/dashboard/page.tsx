@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useEffect, useState, useRef } from "react";
@@ -33,6 +33,12 @@ import {
   Check,
   ImagePlus,
   Menu,
+  BriefcaseBusiness,
+  GraduationCap,
+  Code2,
+  MessageSquare,
+  MessagesSquare,
+  Settings2,
 } from "lucide-react";
 
 const emptyProject: ProjectInput = {
@@ -149,6 +155,12 @@ export default function DashboardPage() {
 
   const coverInput = useRef<HTMLInputElement>(null);
   const galleryInput = useRef<HTMLInputElement>(null);
+  const workspaceScroll = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    workspaceScroll.current?.scrollTo({ top: 0 });
+    if (window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [activeTab]);
 
   // Authentication and project retrieval
   async function loadProjects() {
@@ -579,7 +591,13 @@ export default function DashboardPage() {
     { name: "Overview", icon: LayoutDashboard },
     { name: "Projects", icon: FolderKanban },
     { name: "Media library", icon: Images },
-    ...["Experience","Education","Skills","Resume","Inquiries","Ask Siam","Profile & SEO"].map(name=>({name,icon:FileText})),
+    { name: "Experience", icon: BriefcaseBusiness },
+    { name: "Education", icon: GraduationCap },
+    { name: "Skills", icon: Code2 },
+    { name: "Resume", icon: FileText },
+    { name: "Inquiries", icon: MessageSquare },
+    { name: "Ask Siam", icon: MessagesSquare },
+    { name: "Profile & SEO", icon: Settings2 },
   ];
 
   if (loading) {
@@ -606,14 +624,14 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#171028] text-[#F4E9FF]">
+    <main className="min-h-dvh bg-[#171028] text-[#F4E9FF] lg:h-dvh lg:overflow-hidden">
 
-      <div className="flex min-h-dvh flex-col lg:flex-row">
+      <div className="flex min-h-dvh flex-col lg:h-dvh lg:min-h-0 lg:flex-row">
 
         {/* Sidebar */}
-        <aside className="shrink-0 border-b border-[#C5A7EC]/10 bg-[#191612] p-6 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[250px] lg:flex-col lg:border-b-0 lg:border-r">
+        <aside className="shrink-0 border-b border-[#C5A7EC]/20 bg-gradient-to-b from-[#27183e] to-[#1b112e] px-4 py-5 lg:flex lg:h-dvh lg:min-h-0 lg:w-[260px] lg:flex-col lg:border-b-0 lg:border-r lg:px-4 lg:py-6">
 
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between px-2">
 
             <div>
               <h1 className="text-3xl font-bold leading-[0.85] tracking-[-0.07em] text-[#C5A7EC]">
@@ -628,21 +646,23 @@ export default function DashboardPage() {
 
             <button
               onClick={() => setMobileMenu(!mobileMenu)}
-              aria-label="Toggle navigation"
-              className="lg:hidden"
+              aria-label={mobileMenu ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileMenu}
+              aria-controls="dashboard-navigation"
+              className="rounded-xl border border-[#C5A7EC]/20 p-2 text-[#E5D2FF] focus-visible:outline-2 focus-visible:outline-[#C5A7EC] lg:hidden"
             >
               {mobileMenu ? <X /> : <Menu />}
             </button>
 
           </div>
 
-          <div className={`${mobileMenu ? "flex" : "hidden"} mt-12 flex-1 flex-col lg:flex`}>
+          <div id="dashboard-navigation" className={`${mobileMenu ? "flex" : "hidden"} mt-5 max-h-[62dvh] min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin] [scrollbar-color:#73549b_transparent] lg:mt-8 lg:flex lg:max-h-none`}>
 
-            <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[#A18ABF]">
+            <p className="mb-3 shrink-0 px-3 text-[10px] font-medium uppercase tracking-[0.18em] text-[#C5A7EC]">
               Workspace
             </p>
 
-            <nav className="space-y-2">
+            <nav aria-label="Dashboard sections" className="shrink-0 space-y-1">
 
               {navigation.map((item) => {
                 const Icon = item.icon;
@@ -654,13 +674,14 @@ export default function DashboardPage() {
                       setActiveTab(item.name);
                       setMobileMenu(false);
                     }}
-                    className={`flex w-full items-center gap-3 rounded-lg px-4 py-3.5 text-left text-sm transition-colors ${
+                    aria-current={activeTab === item.name ? "page" : undefined}
+                    className={`flex min-h-11 w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#D6B8FF] ${
                       activeTab === item.name
-                        ? "bg-[#C5A7EC]/10 text-[#F4E9FF]"
-                        : "text-[#BDAAD0] hover:bg-white/5"
+                        ? "border-[#C5A7EC]/30 bg-[#A66AF0]/20 text-[#FAF3FF] shadow-[inset_3px_0_0_#D1A8FF]"
+                        : "border-transparent text-[#C6B4D9] hover:border-[#C5A7EC]/10 hover:bg-white/5 hover:text-white"
                     }`}
                   >
-                    <Icon size={17} strokeWidth={1.5} />
+                    <Icon size={18} strokeWidth={1.7} className="shrink-0" />
                     {item.name}
                   </button>
                 );
@@ -668,7 +689,7 @@ export default function DashboardPage() {
 
             </nav>
 
-            <div className="mt-auto pt-12">
+            <div className="mt-auto shrink-0 pt-6">
 
               <Link
                 href="/"
@@ -688,7 +709,7 @@ export default function DashboardPage() {
                 Sign out
               </button>
 
-              <div className="mt-6 flex items-center gap-2 border-t border-[#C5A7EC]/10 pt-6 text-[9px] uppercase tracking-widest text-[#AFA0C2]">
+              <div className="mt-3 flex items-center gap-2 border-t border-[#C5A7EC]/15 px-3 pb-2 pt-4 text-[10px] text-[#C5A7EC]">
                 <ShieldCheck size={14} />
                 Authenticated
               </div>
@@ -700,9 +721,9 @@ export default function DashboardPage() {
         </aside>
 
         {/* Workspace */}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 lg:flex lg:h-dvh lg:min-h-0 lg:flex-col">
 
-          <header className="flex items-center justify-between border-b border-[#C5A7EC]/10 px-6 py-6 md:px-12">
+          <header className="flex shrink-0 items-center justify-between border-b border-[#C5A7EC]/15 bg-[#1c122e] px-4 py-4 md:px-8">
 
             <p className="text-xs text-[#BDAAD0]">
               Workspace /{" "}
@@ -717,7 +738,7 @@ export default function DashboardPage() {
 
           </header>
 
-          <section className="px-6 py-12 md:px-12">
+          <section ref={workspaceScroll} className="min-w-0 px-4 py-8 md:px-8 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain [scrollbar-width:thin] [scrollbar-color:#73549b_transparent]">
 
             {activeTab === "Overview" && (
               <>
