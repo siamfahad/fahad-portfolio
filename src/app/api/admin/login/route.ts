@@ -13,6 +13,7 @@ import {
 } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
+  if (process.env.PORTFOLIO_ADMIN_ENABLED !== "true" || process.env.PORTFOLIO_DATA_ENABLED !== "true") return NextResponse.json({success:false,message:"Admin access is disabled until new credentials are configured."},{status:503});
   try {
     if (!isTrustedOrigin(request)) {
       return NextResponse.json(

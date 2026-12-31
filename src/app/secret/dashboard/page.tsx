@@ -3,6 +3,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import type { FormEvent, ChangeEvent } from "react";
+import PortfolioEditor, {uploadPortfolioMedia} from "@/components/sections/PortfolioEditor";
 import type { Project, ProjectInput } from "@/lib/projects";
 
 import { useRouter } from "next/navigation";
@@ -55,10 +56,10 @@ const emptyProject: ProjectInput = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-[#B6A28D]/15 bg-[#151310] px-4 py-3.5 text-sm text-[#E0D2BF] outline-none transition-colors placeholder:text-[#665D52] focus:border-[#B6A28D]/60";
+  "w-full rounded-xl border border-[#C5A7EC]/15 bg-[#171028] px-4 py-3.5 text-sm text-[#F4E9FF] outline-none transition-colors placeholder:text-[#847098] focus:border-[#C5A7EC]/60";
 
 const labelClass =
-  "mb-2 block text-[10px] uppercase tracking-[0.2em] text-[#B6A28D]";
+  "mb-2 block text-[10px] uppercase tracking-[0.2em] text-[#C5A7EC]";
 
 function slugify(value: string) {
   return value
@@ -578,11 +579,12 @@ export default function DashboardPage() {
     { name: "Overview", icon: LayoutDashboard },
     { name: "Projects", icon: FolderKanban },
     { name: "Media library", icon: Images },
+    ...["Experience","Education","Skills","Resume","Inquiries","Profile & SEO"].map(name=>({name,icon:FileText})),
   ];
 
   if (loading) {
     return (
-      <div className="flex min-h-dvh items-center justify-center gap-3 bg-[#151310] text-sm text-[#B6A28D]">
+      <div className="flex min-h-dvh items-center justify-center gap-3 bg-[#171028] text-sm text-[#C5A7EC]">
         <Loader2 size={18} className="animate-spin" />
         Loading workspace...
       </div>
@@ -591,7 +593,7 @@ export default function DashboardPage() {
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-[#151310] text-[#B6A28D]">
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-[#171028] text-[#C5A7EC]">
         <ShieldCheck size={32} strokeWidth={1} />
         <p className="text-sm">
           {error || "Verifying access..."}
@@ -604,22 +606,22 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#151310] text-[#E0D2BF]">
+    <main className="min-h-dvh bg-[#171028] text-[#F4E9FF]">
 
       <div className="flex min-h-dvh flex-col lg:flex-row">
 
         {/* Sidebar */}
-        <aside className="shrink-0 border-b border-[#B6A28D]/10 bg-[#191612] p-6 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[250px] lg:flex-col lg:border-b-0 lg:border-r">
+        <aside className="shrink-0 border-b border-[#C5A7EC]/10 bg-[#191612] p-6 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-[250px] lg:flex-col lg:border-b-0 lg:border-r">
 
           <div className="flex items-center justify-between">
 
             <div>
-              <h1 className="text-3xl font-bold leading-[0.85] tracking-[-0.07em] text-[#B6A28D]">
+              <h1 className="text-3xl font-bold leading-[0.85] tracking-[-0.07em] text-[#C5A7EC]">
                 FAHAD
                 <span className="block">SIAM.</span>
               </h1>
 
-              <p className="mt-4 text-[9px] uppercase tracking-[0.25em] text-[#887B6C]">
+              <p className="mt-4 text-[9px] uppercase tracking-[0.25em] text-[#AFA0C2]">
                 Management studio
               </p>
             </div>
@@ -636,7 +638,7 @@ export default function DashboardPage() {
 
           <div className={`${mobileMenu ? "flex" : "hidden"} mt-12 flex-1 flex-col lg:flex`}>
 
-            <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[#776B5D]">
+            <p className="mb-4 text-[9px] uppercase tracking-[0.25em] text-[#A18ABF]">
               Workspace
             </p>
 
@@ -654,8 +656,8 @@ export default function DashboardPage() {
                     }}
                     className={`flex w-full items-center gap-3 rounded-lg px-4 py-3.5 text-left text-sm transition-colors ${
                       activeTab === item.name
-                        ? "bg-[#B6A28D]/10 text-[#E0D2BF]"
-                        : "text-[#95897B] hover:bg-white/5"
+                        ? "bg-[#C5A7EC]/10 text-[#F4E9FF]"
+                        : "text-[#BDAAD0] hover:bg-white/5"
                     }`}
                   >
                     <Icon size={17} strokeWidth={1.5} />
@@ -671,7 +673,7 @@ export default function DashboardPage() {
               <Link
                 href="/"
                 target="_blank"
-                className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#95897B] hover:text-[#E0D2BF]"
+                className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#BDAAD0] hover:text-[#F4E9FF]"
               >
                 <Globe size={17} />
                 View portfolio
@@ -680,13 +682,13 @@ export default function DashboardPage() {
 
               <button
                 onClick={logout}
-                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#95897B] hover:text-red-300"
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-[#BDAAD0] hover:text-red-300"
               >
                 <LogOut size={17} />
                 Sign out
               </button>
 
-              <div className="mt-6 flex items-center gap-2 border-t border-[#B6A28D]/10 pt-6 text-[9px] uppercase tracking-widest text-[#887B6C]">
+              <div className="mt-6 flex items-center gap-2 border-t border-[#C5A7EC]/10 pt-6 text-[9px] uppercase tracking-widest text-[#AFA0C2]">
                 <ShieldCheck size={14} />
                 Authenticated
               </div>
@@ -700,16 +702,16 @@ export default function DashboardPage() {
         {/* Workspace */}
         <div className="min-w-0 flex-1">
 
-          <header className="flex items-center justify-between border-b border-[#B6A28D]/10 px-6 py-6 md:px-12">
+          <header className="flex items-center justify-between border-b border-[#C5A7EC]/10 px-6 py-6 md:px-12">
 
-            <p className="text-xs text-[#95897B]">
+            <p className="text-xs text-[#BDAAD0]">
               Workspace /{" "}
-              <span className="text-[#E0D2BF]">
+              <span className="text-[#F4E9FF]">
                 {activeTab}
               </span>
             </p>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B6A28D]/20 text-xs text-[#B6A28D]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A7EC]/20 text-xs text-[#C5A7EC]">
               FS
             </div>
 
@@ -721,13 +723,13 @@ export default function DashboardPage() {
               <>
                 <div className="mb-12">
 
-                  <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-[#B6A28D]">
+                  <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-[#C5A7EC]">
                     Your digital workspace
                   </p>
 
                   <h2 className="text-[clamp(3rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.07em]">
                     Welcome back,
-                    <span className="block font-serif italic text-[#B6A28D]">
+                    <span className="block font-serif italic text-[#C5A7EC]">
                       Fahad.
                     </span>
                   </h2>
@@ -742,17 +744,17 @@ export default function DashboardPage() {
                     return (
                       <div
                         key={stat.label}
-                        className="rounded-2xl border border-[#B6A28D]/10 bg-[#1B1814] p-5 md:p-6"
+                        className="rounded-2xl border border-[#C5A7EC]/10 bg-[#241735] p-5 md:p-6"
                       >
                         <div className="flex items-center justify-between gap-2">
 
-                          <span className="text-xs text-[#95897B]">
+                          <span className="text-xs text-[#BDAAD0]">
                             {stat.label}
                           </span>
 
                           <Icon
                             size={17}
-                            className="text-[#B6A28D]"
+                            className="text-[#C5A7EC]"
                           />
 
                         </div>
@@ -776,7 +778,7 @@ export default function DashboardPage() {
             )}
 
             {/* Projects */}
-            {activeTab !== "Media library" && (
+            {["Overview","Projects"].includes(activeTab) && (
               <>
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
 
@@ -785,14 +787,14 @@ export default function DashboardPage() {
                       Your projects
                     </h3>
 
-                    <p className="mt-2 text-xs text-[#95897B]">
+                    <p className="mt-2 text-xs text-[#BDAAD0]">
                       Manage your selected work.
                     </p>
                   </div>
 
                   <button
                     onClick={newProject}
-                    className="flex items-center gap-3 rounded-full bg-[#E0D2BF] px-6 py-3.5 text-xs font-medium text-[#151310] transition-colors hover:bg-[#F0E9DF]"
+                    className="flex items-center gap-3 rounded-full bg-[#F4E9FF] px-6 py-3.5 text-xs font-medium text-[#171028] transition-colors hover:bg-[#F0E9DF]"
                   >
                     <Plus size={17} />
                     New project
@@ -802,15 +804,15 @@ export default function DashboardPage() {
 
                 <div className="mb-8 flex flex-wrap gap-3">
 
-                  <div className="flex min-w-[200px] flex-1 items-center gap-3 rounded-xl border border-[#B6A28D]/15 px-4">
+                  <div className="flex min-w-[200px] flex-1 items-center gap-3 rounded-xl border border-[#C5A7EC]/15 px-4">
 
-                    <Search size={17} className="text-[#887B6C]" />
+                    <Search size={17} className="text-[#AFA0C2]" />
 
                     <input
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Search projects..."
-                      className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-[#776B5D]"
+                      className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-[#A18ABF]"
                     />
 
                   </div>
@@ -818,7 +820,7 @@ export default function DashboardPage() {
                   <select
                     value={filter}
                     onChange={(e) => setFilter(e.target.value)}
-                    className="rounded-xl border border-[#B6A28D]/15 bg-[#191612] px-4 py-3 text-xs outline-none"
+                    className="rounded-xl border border-[#C5A7EC]/15 bg-[#191612] px-4 py-3 text-xs outline-none"
                   >
                     <option value="all">All projects</option>
                     <option value="published">Published</option>
@@ -828,12 +830,12 @@ export default function DashboardPage() {
                 </div>
 
                 {filteredProjects.length === 0 ? (
-                  <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#B6A28D]/20 bg-[#1B1814]/50 p-8 text-center">
+                  <div className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#C5A7EC]/20 bg-[#241735]/50 p-8 text-center">
 
                     <FolderKanban
                       size={38}
                       strokeWidth={1}
-                      className="mb-5 text-[#B6A28D]"
+                      className="mb-5 text-[#C5A7EC]"
                     />
 
                     <h4 className="text-xl">
@@ -842,7 +844,7 @@ export default function DashboardPage() {
                         : "Your work starts here."}
                     </h4>
 
-                    <p className="mt-3 text-sm text-[#95897B]">
+                    <p className="mt-3 text-sm text-[#BDAAD0]">
                       {projects.length
                         ? "Try another search or filter."
                         : "Create your first portfolio project."}
@@ -851,7 +853,7 @@ export default function DashboardPage() {
                     {!projects.length && (
                       <button
                         onClick={newProject}
-                        className="mt-6 flex items-center gap-2 rounded-full border border-[#B6A28D]/25 px-5 py-3 text-xs"
+                        className="mt-6 flex items-center gap-2 rounded-full border border-[#C5A7EC]/25 px-5 py-3 text-xs"
                       >
                         <Plus size={15} />
                         Create project
@@ -866,10 +868,10 @@ export default function DashboardPage() {
                       <motion.article
                         layout
                         key={project.id}
-                        className="overflow-hidden rounded-2xl border border-[#B6A28D]/10 bg-[#1B1814]"
+                        className="overflow-hidden rounded-2xl border border-[#C5A7EC]/10 bg-[#241735]"
                       >
 
-                        <div className="relative aspect-[16/9] overflow-hidden bg-[#211C17]">
+                        <div className="relative aspect-[16/9] overflow-hidden bg-[#281b3e]">
 
                           {project.coverImage ? (
                             <img
@@ -882,7 +884,7 @@ export default function DashboardPage() {
                               <Images
                                 size={40}
                                 strokeWidth={1}
-                                className="text-[#665D52]"
+                                className="text-[#847098]"
                               />
                             </div>
                           )}
@@ -890,7 +892,7 @@ export default function DashboardPage() {
                           <span className={`absolute left-4 top-4 rounded-full px-3 py-1.5 text-[10px] ${
                             project.published
                               ? "bg-[#D9E8D0] text-[#263523]"
-                              : "bg-[#302820] text-[#E0D2BF]"
+                              : "bg-[#302820] text-[#F4E9FF]"
                           }`}>
                             {project.published
                               ? "Published"
@@ -900,7 +902,7 @@ export default function DashboardPage() {
                           {project.featured && (
                             <Star
                               size={18}
-                              className="absolute right-4 top-4 fill-[#E0D2BF] text-[#E0D2BF]"
+                              className="absolute right-4 top-4 fill-[#F4E9FF] text-[#F4E9FF]"
                             />
                           )}
 
@@ -908,7 +910,7 @@ export default function DashboardPage() {
 
                         <div className="p-6">
 
-                          <p className="mb-2 text-[10px] uppercase tracking-widest text-[#B6A28D]">
+                          <p className="mb-2 text-[10px] uppercase tracking-widest text-[#C5A7EC]">
                             {project.category || "Uncategorized"}
                             {"- "}
                             {project.year}
@@ -918,7 +920,7 @@ export default function DashboardPage() {
                             {project.title}
                           </h4>
 
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#95897B]">
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#BDAAD0]">
                             {project.tagline || project.description}
                           </p>
 
@@ -927,7 +929,7 @@ export default function DashboardPage() {
                             {project.technologies.slice(0, 5).map((tech, index) => (
                               <span
                                 key={`${tech}-${index}`}
-                                className="rounded-full border border-[#B6A28D]/15 px-3 py-1.5 text-[10px] text-[#B6A28D]"
+                                className="rounded-full border border-[#C5A7EC]/15 px-3 py-1.5 text-[10px] text-[#C5A7EC]"
                               >
                                 {tech}
                               </span>
@@ -935,12 +937,12 @@ export default function DashboardPage() {
 
                           </div>
 
-                          <div className="mt-6 flex items-center gap-2 border-t border-[#B6A28D]/10 pt-5">
+                          <div className="mt-6 flex items-center gap-2 border-t border-[#C5A7EC]/10 pt-5">
 
                             <button
                               onClick={() => editProject(project)}
                               disabled={busyId === project.id}
-                              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#E0D2BF] px-3 py-3 text-xs text-[#151310]"
+                              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#F4E9FF] px-3 py-3 text-xs text-[#171028]"
                             >
                               <Pencil size={14} />
                               Edit
@@ -950,7 +952,7 @@ export default function DashboardPage() {
                               onClick={() => togglePublished(project)}
                               disabled={busyId === project.id}
                               title={project.published ? "Unpublish" : "Publish"}
-                              className="rounded-lg border border-[#B6A28D]/15 p-3 text-[#B6A28D] hover:bg-white/5"
+                              className="rounded-lg border border-[#C5A7EC]/15 p-3 text-[#C5A7EC] hover:bg-white/5"
                             >
                               {project.published
                                 ? <EyeOff size={16} />
@@ -961,7 +963,7 @@ export default function DashboardPage() {
                               onClick={() => removeProject(project)}
                               disabled={busyId === project.id}
                               title="Delete project"
-                              className="rounded-lg border border-[#B6A28D]/15 p-3 text-[#95897B] hover:border-red-400/20 hover:text-red-300"
+                              className="rounded-lg border border-[#C5A7EC]/15 p-3 text-[#BDAAD0] hover:border-red-400/20 hover:text-red-300"
                             >
                               <Trash2 size={16} />
                             </button>
@@ -979,6 +981,7 @@ export default function DashboardPage() {
               </>
             )}
 
+            {!["Overview","Projects","Media library"].includes(activeTab) && <PortfolioEditor key={activeTab} tab={activeTab}/>}
             {/* Media library */}
             {activeTab === "Media library" && (
               <>
@@ -986,7 +989,7 @@ export default function DashboardPage() {
                   Media library
                 </h2>
 
-                <p className="mb-10 text-sm text-[#95897B]">
+                <p className="mb-10 text-sm text-[#BDAAD0]">
                   Images currently attached to your projects.
                 </p>
 
@@ -1007,7 +1010,7 @@ export default function DashboardPage() {
                       href={image.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="overflow-hidden rounded-xl border border-[#B6A28D]/10 bg-[#1B1814]"
+                      className="overflow-hidden rounded-xl border border-[#C5A7EC]/10 bg-[#241735]"
                     >
                       <img
                         src={image.url}
@@ -1015,7 +1018,7 @@ export default function DashboardPage() {
                         className="aspect-video w-full object-cover"
                       />
 
-                      <p className="truncate p-4 text-xs text-[#95897B]">
+                      <p className="truncate p-4 text-xs text-[#BDAAD0]">
                         {image.alt}
                       </p>
                     </a>
@@ -1024,7 +1027,7 @@ export default function DashboardPage() {
                 </div>
 
                 {stats[3].value === 0 && (
-                  <div className="rounded-2xl border border-dashed border-[#B6A28D]/20 p-16 text-center text-sm text-[#95897B]">
+                  <div className="rounded-2xl border border-dashed border-[#C5A7EC]/20 p-16 text-center text-sm text-[#BDAAD0]">
                     No media assets yet.
                   </div>
                 )}
@@ -1059,13 +1062,13 @@ export default function DashboardPage() {
               aria-label={editingId ? "Edit project" : "Create project"}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="max-h-[92dvh] w-full max-w-[900px] overflow-y-auto rounded-2xl border border-[#B6A28D]/20 bg-[#1B1814]"
+              className="max-h-[92dvh] w-full max-w-[900px] overflow-y-auto rounded-2xl border border-[#C5A7EC]/20 bg-[#241735]"
             >
 
-              <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#B6A28D]/10 bg-[#1B1814]/95 px-6 py-6 backdrop-blur-xl md:px-9">
+              <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#C5A7EC]/10 bg-[#241735]/95 px-6 py-6 backdrop-blur-xl md:px-9">
 
                 <div>
-                  <p className="mb-2 text-[9px] uppercase tracking-[0.25em] text-[#B6A28D]">
+                  <p className="mb-2 text-[9px] uppercase tracking-[0.25em] text-[#C5A7EC]">
                     Project management
                   </p>
 
@@ -1078,7 +1081,7 @@ export default function DashboardPage() {
                   onClick={closeEditor}
                   disabled={saving || uploading}
                   aria-label="Close editor"
-                  className="rounded-full border border-[#B6A28D]/20 p-3"
+                  className="rounded-full border border-[#C5A7EC]/20 p-3"
                 >
                   <X size={18} />
                 </button>
@@ -1185,7 +1188,7 @@ export default function DashboardPage() {
                 </section>
 
                 {/* Technical details */}
-                <section className="space-y-5 border-t border-[#B6A28D]/10 pt-8">
+                <section className="space-y-5 border-t border-[#C5A7EC]/10 pt-8">
 
                   <h3 className="text-lg font-medium">
                     Technical details
@@ -1225,7 +1228,7 @@ export default function DashboardPage() {
                 </section>
 
                 {/* External links */}
-                <section className="space-y-5 border-t border-[#B6A28D]/10 pt-8">
+                <section className="space-y-5 border-t border-[#C5A7EC]/10 pt-8">
 
                   <h3 className="text-lg font-medium">
                     External links
@@ -1269,23 +1272,23 @@ export default function DashboardPage() {
 
                   </div>
 
-                  <p className="text-xs text-[#887B6C]">
+                  <p className="text-xs text-[#AFA0C2]">
                     Both links are optional.
                   </p>
 
                 </section>
 
-                <section className="space-y-4 border-t border-[#B6A28D]/10 pt-8">
+                <section className="space-y-4 border-t border-[#C5A7EC]/10 pt-8">
                   <h3 className="text-lg font-medium">Video walkthrough</h3>
                   <label className={labelClass} htmlFor="walkthrough">Direct MP4 / WebM URL or local path</label>
                   <input id="walkthrough" value={form.videoUrl ?? ""} onChange={(e) => updateField("videoUrl", e.target.value)} placeholder="/videos/project-slug/walkthrough.mp4" className={inputClass}/>
-                  <p className="text-xs leading-relaxed text-[#B6A28D]">Place your local video in public/videos/project-slug/walkthrough.mp4, commit it and deploy, then enter the path here. Or use a direct HTTPS video URL. The video loads only when opened; no large files are uploaded through the admin API.</p>
-                  <label htmlFor="captions" className={labelClass}>English captions (optional)</label>
+                  <p className="text-xs leading-relaxed text-[#C5A7EC]">Upload a small MP4 (up to 3 MB) or paste a direct GitHub Releases video URL for larger recordings. The video appears only after you save a published project.</p>
+                  <input type="file" aria-label="Upload walkthrough video" accept="video/mp4" disabled={uploading} onChange={async e=>{const f=e.target.files?.[0];if(!f)return;setUploading(true);try{updateField("videoUrl",await uploadPortfolioMedia(f,"video"))}catch(err){setEditorError(String(err))}finally{setUploading(false)}}}/><a className="block text-xs underline" href="https://github.com/siamfahad/fahad-portfolio/releases" target="_blank" rel="noreferrer">Manage larger videos on GitHub Releases</a><label htmlFor="captions" className={labelClass}>English captions (optional)</label>
                   <input id="captions" value={form.videoCaptionsUrl ?? ""} onChange={(e) => updateField("videoCaptionsUrl", e.target.value)} placeholder="/videos/project-slug/captions.vtt" className={inputClass}/>
                 </section>
 
                 {/* Cover image */}
-                <section className="space-y-5 border-t border-[#B6A28D]/10 pt-8">
+                <section className="space-y-5 border-t border-[#C5A7EC]/10 pt-8">
 
                   <h3 className="text-lg font-medium">
                     Cover image
@@ -1324,7 +1327,7 @@ export default function DashboardPage() {
                       type="button"
                       disabled={uploading}
                       onClick={() => coverInput.current?.click()}
-                      className="flex min-h-[200px] w-full flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-[#B6A28D]/25 bg-[#151310] text-[#B6A28D] hover:border-[#B6A28D]/60"
+                      className="flex min-h-[200px] w-full flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-[#C5A7EC]/25 bg-[#171028] text-[#C5A7EC] hover:border-[#C5A7EC]/60"
                     >
                       {uploading
                         ? <Loader2 className="animate-spin" />
@@ -1334,7 +1337,7 @@ export default function DashboardPage() {
                         Upload cover image
                       </span>
 
-                      <span className="text-[10px] text-[#887B6C]">
+                      <span className="text-[10px] text-[#AFA0C2]">
                         Maximum 4 MB· Automatic WebP conversion
                       </span>
                     </button>
@@ -1345,7 +1348,7 @@ export default function DashboardPage() {
                       type="button"
                       disabled={uploading}
                       onClick={() => coverInput.current?.click()}
-                      className="text-xs text-[#B6A28D] underline"
+                      className="text-xs text-[#C5A7EC] underline"
                     >
                       Replace cover image
                     </button>
@@ -1354,7 +1357,7 @@ export default function DashboardPage() {
                 </section>
 
                 {/* Gallery */}
-                <section className="space-y-5 border-t border-[#B6A28D]/10 pt-8">
+                <section className="space-y-5 border-t border-[#C5A7EC]/10 pt-8">
 
                   <div className="flex items-center justify-between">
 
@@ -1362,7 +1365,7 @@ export default function DashboardPage() {
                       Project gallery
                     </h3>
 
-                    <span className="text-xs text-[#887B6C]">
+                    <span className="text-xs text-[#AFA0C2]">
                       {form.images.length} images
                     </span>
 
@@ -1382,7 +1385,7 @@ export default function DashboardPage() {
                     {form.images.map((image) => (
                       <div
                         key={image.id}
-                        className="relative overflow-hidden rounded-xl border border-[#B6A28D]/10"
+                        className="relative overflow-hidden rounded-xl border border-[#C5A7EC]/10"
                       >
 
                         <img
@@ -1415,7 +1418,7 @@ export default function DashboardPage() {
                       type="button"
                       disabled={uploading || form.images.length >= 30}
                       onClick={() => galleryInput.current?.click()}
-                      className="flex aspect-video flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[#B6A28D]/25 bg-[#151310] text-[#B6A28D]"
+                      className="flex aspect-video flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[#C5A7EC]/25 bg-[#171028] text-[#C5A7EC]"
                     >
                       {uploading
                         ? <Loader2 className="animate-spin" />
@@ -1431,7 +1434,7 @@ export default function DashboardPage() {
                 </section>
 
                 {/* Publishing settings */}
-                <section className="space-y-5 border-t border-[#B6A28D]/10 pt-8">
+                <section className="space-y-5 border-t border-[#C5A7EC]/10 pt-8">
 
                   <h3 className="text-lg font-medium">
                     Publishing settings
@@ -1457,24 +1460,24 @@ export default function DashboardPage() {
                         onClick={() =>
                           updateField(item.key, !form[item.key])
                         }
-                        className="flex items-center justify-between gap-4 rounded-xl border border-[#B6A28D]/15 p-5 text-left"
+                        className="flex items-center justify-between gap-4 rounded-xl border border-[#C5A7EC]/15 p-5 text-left"
                       >
                         <div>
                           <p className="text-sm">
                             {item.title}
                           </p>
 
-                          <p className="mt-2 text-[10px] text-[#887B6C]">
+                          <p className="mt-2 text-[10px] text-[#AFA0C2]">
                             {item.description}
                           </p>
                         </div>
 
                         <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
                           form[item.key]
-                            ? "bg-[#B6A28D]"
+                            ? "bg-[#C5A7EC]"
                             : "bg-[#383129]"
                         }`}>
-                          <span className={`absolute top-1 h-4 w-4 rounded-full bg-[#151310] transition-all ${
+                          <span className={`absolute top-1 h-4 w-4 rounded-full bg-[#171028] transition-all ${
                             form[item.key]
                               ? "left-6"
                               : "left-1"
@@ -1500,7 +1503,7 @@ export default function DashboardPage() {
                       className={`${inputClass} max-w-[160px]`}
                     />
 
-                    <p className="mt-2 text-xs text-[#887B6C]">
+                    <p className="mt-2 text-xs text-[#AFA0C2]">
                       Lower numbers appear first.
                     </p>
                   </div>
@@ -1516,13 +1519,13 @@ export default function DashboardPage() {
                   </div>
                 )}
 
-                <div className="flex justify-end gap-3 border-t border-[#B6A28D]/10 pt-6">
+                <div className="flex justify-end gap-3 border-t border-[#C5A7EC]/10 pt-6">
 
                   <button
                     type="button"
                     disabled={saving || uploading}
                     onClick={closeEditor}
-                    className="rounded-full border border-[#B6A28D]/20 px-6 py-3.5 text-xs"
+                    className="rounded-full border border-[#C5A7EC]/20 px-6 py-3.5 text-xs"
                   >
                     Cancel
                   </button>
@@ -1530,7 +1533,7 @@ export default function DashboardPage() {
                   <button
                     type="submit"
                     disabled={saving || uploading}
-                    className="flex items-center gap-3 rounded-full bg-[#E0D2BF] px-7 py-3.5 text-xs font-medium text-[#151310] disabled:opacity-50"
+                    className="flex items-center gap-3 rounded-full bg-[#F4E9FF] px-7 py-3.5 text-xs font-medium text-[#171028] disabled:opacity-50"
                   >
                     {saving || uploading ? (
                       <Loader2 size={16} className="animate-spin" />
@@ -1579,7 +1582,7 @@ export default function DashboardPage() {
               aria-describedby="confirmation-description"
               data-lenis-prevent
               onClick={(event) => event.stopPropagation()}
-              className="w-full max-w-[440px] rounded-3xl border border-[#B6A28D]/20 bg-[#211D18] p-7 shadow-2xl md:p-9"
+              className="w-full max-w-[440px] rounded-3xl border border-[#C5A7EC]/20 bg-[#211D18] p-7 shadow-2xl md:p-9"
             >
               <div className="mb-7 flex items-center justify-between">
                 <div
@@ -1587,7 +1590,7 @@ export default function DashboardPage() {
                     "flex h-14 w-14 items-center justify-center rounded-2xl " +
                     (confirmation.danger
                       ? "bg-red-400/10 text-red-300"
-                      : "bg-[#B6A28D]/10 text-[#B6A28D]")
+                      : "bg-[#C5A7EC]/10 text-[#C5A7EC]")
                   }
                 >
                   {confirmation.danger ? (
@@ -1601,36 +1604,36 @@ export default function DashboardPage() {
                   type="button"
                   aria-label="Close confirmation"
                   onClick={() => finishConfirmation(false)}
-                  className="rounded-full border border-[#B6A28D]/15 p-2 text-[#B6A28D] transition-colors hover:bg-white/5"
+                  className="rounded-full border border-[#C5A7EC]/15 p-2 text-[#C5A7EC] transition-colors hover:bg-white/5"
                 >
                   <X size={16} />
                 </button>
               </div>
 
-              <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-[#B6A28D]">
+              <p className="mb-3 text-[9px] uppercase tracking-[0.25em] text-[#C5A7EC]">
                 Project management
               </p>
 
               <h2
                 id="confirmation-title"
-                className="text-3xl font-medium tracking-tight text-[#E0D2BF]"
+                className="text-3xl font-medium tracking-tight text-[#F4E9FF]"
               >
                 {confirmation.title}
               </h2>
 
               <p
                 id="confirmation-description"
-                className="mt-4 text-sm leading-relaxed text-[#A99B8A]"
+                className="mt-4 text-sm leading-relaxed text-[#BBAACD]"
               >
                 {confirmation.description}
               </p>
 
-              <div className="mt-8 flex flex-wrap justify-end gap-3 border-t border-[#B6A28D]/10 pt-6">
+              <div className="mt-8 flex flex-wrap justify-end gap-3 border-t border-[#C5A7EC]/10 pt-6">
                 <button
                   type="button"
                   autoFocus
                   onClick={() => finishConfirmation(false)}
-                  className="rounded-full border border-[#B6A28D]/20 px-5 py-3 text-xs text-[#E0D2BF] transition-colors hover:bg-white/5"
+                  className="rounded-full border border-[#C5A7EC]/20 px-5 py-3 text-xs text-[#F4E9FF] transition-colors hover:bg-white/5"
                 >
                   Cancel
                 </button>
@@ -1643,7 +1646,7 @@ export default function DashboardPage() {
                     "flex items-center gap-2 rounded-full px-5 py-3 text-xs font-medium transition-colors " +
                     (confirmation.danger
                       ? "bg-[#B95353] text-white hover:bg-[#CA6262]"
-                      : "bg-[#E0D2BF] text-[#151310] hover:bg-[#F0E9DF]")
+                      : "bg-[#F4E9FF] text-[#171028] hover:bg-[#F0E9DF]")
                   }
                 >
                   {confirmation.danger ? (
@@ -1666,9 +1669,9 @@ export default function DashboardPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 right-6 z-[10000] flex items-center gap-3 rounded-xl border border-[#B6A28D]/20 bg-[#29241E] px-5 py-4 text-xs text-[#E0D2BF] shadow-2xl"
+            className="fixed bottom-6 right-6 z-[10000] flex items-center gap-3 rounded-xl border border-[#C5A7EC]/20 bg-[#29241E] px-5 py-4 text-xs text-[#F4E9FF] shadow-2xl"
           >
-            <Check size={17} className="text-[#B6A28D]" />
+            <Check size={17} className="text-[#C5A7EC]" />
             {notice}
           </motion.div>
         )}

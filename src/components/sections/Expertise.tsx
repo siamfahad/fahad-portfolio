@@ -348,7 +348,7 @@ function AssetImage({
         <ImageIcon
           size={26}
           strokeWidth={1}
-          className="text-[#B6A28D]/40"
+          className="text-[#C5A7EC]/40"
         />
       </div>
     );
@@ -396,9 +396,9 @@ function CategoryContent({
           <motion.div
             key={item.name}
             {...animation(index)}
-            className="group flex min-h-[135px] flex-col items-center justify-center gap-4 border border-[#B6A28D]/15 bg-[#201C17] p-4 text-center transition-colors duration-300 hover:border-[#B6A28D]/50 hover:bg-[#28221C]"
+            className="group flex min-h-[135px] flex-col items-center justify-center gap-4 border border-[#C5A7EC]/15 bg-[#201C17] p-4 text-center transition-colors duration-300 hover:border-[#C5A7EC]/50 hover:bg-[#28221C]"
           >
-            <div className="flex h-12 items-center justify-center text-[#E0D2BF] transition-transform duration-500 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-110">
+            <div className="flex h-12 items-center justify-center text-[#F4E9FF] transition-transform duration-500 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-110">
               {item.logo ? (
                 <i
                   aria-hidden="true"
@@ -412,12 +412,12 @@ function CategoryContent({
             </div>
 
             <div>
-              <h5 className="text-sm font-medium text-[#E0D2BF]">
+              <h5 className="text-sm font-medium text-[#F4E9FF]">
                 {item.name}
               </h5>
 
               {item.description && (
-                <p className="mt-1 text-[10px] text-[#B6A28D]/70">
+                <p className="mt-1 text-[10px] text-[#C5A7EC]/70">
                   {item.description}
                 </p>
               )}
@@ -438,11 +438,11 @@ function CategoryContent({
             {...animation(index)}
             className="group"
           >
-            <h5 className="mb-3 text-lg font-medium tracking-tight text-[#E0D2BF] md:text-xl">
+            <h5 className="mb-3 text-lg font-medium tracking-tight text-[#F4E9FF] md:text-xl">
               {item.name}
             </h5>
 
-            <div className="aspect-video overflow-hidden rounded-sm border border-[#B6A28D]/15 bg-[#26211B]">
+            <div className="aspect-video overflow-hidden rounded-sm border border-[#C5A7EC]/15 bg-[#26211B]">
               <AssetImage
                 src={item.image!}
                 alt={item.name}
@@ -450,7 +450,7 @@ function CategoryContent({
               />
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-[#B6A28D]/80">
+            <p className="mt-3 text-xs leading-relaxed text-[#C5A7EC]/80">
               {item.description}
             </p>
           </motion.article>
@@ -469,7 +469,7 @@ function CategoryContent({
             {...animation(index)}
             className="group flex flex-col items-center text-center"
           >
-            <div className="relative h-20 w-20 overflow-hidden rounded-full border border-[#B6A28D]/40 p-1 transition-colors duration-300 group-hover:border-[#F0E9DF] sm:h-24 sm:w-24 md:h-28 md:w-28">
+            <div className="relative h-20 w-20 overflow-hidden rounded-full border border-[#C5A7EC]/40 p-1 transition-colors duration-300 group-hover:border-[#F0E9DF] sm:h-24 sm:w-24 md:h-28 md:w-28">
               <AssetImage
                 src={item.image!}
                 alt={item.name}
@@ -477,11 +477,11 @@ function CategoryContent({
               />
             </div>
 
-            <h5 className="mt-4 text-xs font-medium text-[#E0D2BF] md:text-sm">
+            <h5 className="mt-4 text-xs font-medium text-[#F4E9FF] md:text-sm">
               {item.name}
             </h5>
 
-            <p className="mt-1 text-[10px] leading-relaxed text-[#B6A28D]/70 md:text-[11px]">
+            <p className="mt-1 text-[10px] leading-relaxed text-[#C5A7EC]/70 md:text-[11px]">
               {item.description}
             </p>
           </motion.div>
@@ -497,14 +497,14 @@ function CategoryContent({
         <motion.div
           key={item.name}
           {...animation(index)}
-          className="flex flex-col gap-2 border-b border-[#B6A28D]/15 py-5 md:flex-row md:items-center md:justify-between md:gap-6"
+          className="flex flex-col gap-2 border-b border-[#C5A7EC]/15 py-5 md:flex-row md:items-center md:justify-between md:gap-6"
         >
-          <h5 className="text-base font-light text-[#E0D2BF] md:text-lg">
+          <h5 className="text-base font-light text-[#F4E9FF] md:text-lg">
             {item.name}
           </h5>
 
           {item.description && (
-            <p className="text-xs text-[#B6A28D]/75">
+            <p className="text-xs text-[#C5A7EC]/75">
               {item.description}
             </p>
           )}
@@ -634,32 +634,32 @@ export default function Expertise() {
     <>
       {/* Main expertise columns */}
       <div className="mt-16 md:mt-24">
-        <div className="grid border-t border-[#B6A28D]/25 md:grid-cols-3">
+        <div className="grid border-t border-[#C5A7EC]/25 md:grid-cols-3">
 
           {expertise.map((item, index) => (
             <div
               key={item.number}
-              className="group relative flex min-h-[290px] flex-col border-b border-[#B6A28D]/25 py-8 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
+              className="group relative flex min-h-[290px] flex-col border-b border-[#C5A7EC]/25 py-8 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
             >
               <div className="flex items-start justify-between">
 
-                <span className="text-6xl font-light leading-none tracking-[-0.07em] text-[#B6A28D] md:text-8xl">
+                <span className="text-6xl font-light leading-none tracking-[-0.07em] text-[#C5A7EC] md:text-8xl">
                   {item.number}
                 </span>
 
                 <item.icon
                   size={24}
                   strokeWidth={1}
-                  className="mt-2 text-[#B6A28D]/50"
+                  className="mt-2 text-[#C5A7EC]/50"
                 />
 
               </div>
 
-              <h3 className="mt-6 text-xs font-medium uppercase tracking-[0.15em] text-[#E0D2BF]">
+              <h3 className="mt-6 text-xs font-medium uppercase tracking-[0.15em] text-[#F4E9FF]">
                 {item.title}
               </h3>
 
-              <p className="mb-8 mt-4 max-w-xs text-sm leading-relaxed text-[#B6A28D]/75">
+              <p className="mb-8 mt-4 max-w-xs text-sm leading-relaxed text-[#C5A7EC]/75">
                 {item.description}
               </p>
 
@@ -700,7 +700,7 @@ export default function Expertise() {
                       delay: index * 0.6,
                     },
                   }}
-                  className="inline-flex min-h-[50px] max-w-full cursor-pointer items-center justify-between gap-5 rounded-full bg-[#F0E9DF] py-2 pl-5 pr-2 text-[#151310] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0E9DF]"
+                  className="inline-flex min-h-[50px] max-w-full cursor-pointer items-center justify-between gap-5 rounded-full bg-[#F0E9DF] py-2 pl-5 pr-2 text-[#171028] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0E9DF]"
                 >
                   <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em]">
                     Explore Expertise
@@ -720,7 +720,7 @@ export default function Expertise() {
                       delay: index * 0.6,
                       times: [0, 0.6, 0.75, 0.85, 1],
                     }}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#151310] text-[#F0E9DF]"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171028] text-[#F0E9DF]"
                   >
                     <ArrowUpRight
                       size={19}
@@ -782,7 +782,7 @@ export default function Expertise() {
                   onClick={(event) =>
                     event.stopPropagation()
                   }
-                  className="relative flex max-h-[90dvh] w-full max-w-[1100px] flex-col overflow-hidden rounded-sm border border-[#B6A28D]/25 bg-[#1A1713] text-[#E0D2BF] shadow-[0_30px_120px_rgba(0,0,0,0.65)]"
+                  className="relative flex max-h-[90dvh] w-full max-w-[1100px] flex-col overflow-hidden rounded-sm border border-[#C5A7EC]/25 bg-[#1A1713] text-[#F4E9FF] shadow-[0_30px_120px_rgba(0,0,0,0.65)]"
                 >
 
                   {/* Modal header */}
@@ -812,7 +812,7 @@ export default function Expertise() {
                             ? {}
                             : { scale: 0.9 }
                         }
-                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F0E9DF] text-[#151310] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0E9DF]"
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F0E9DF] text-[#171028] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0E9DF]"
                       >
                         <X size={23} strokeWidth={1.5} />
                       </motion.button>
@@ -820,7 +820,7 @@ export default function Expertise() {
                     </div>
 
                     {/* Category tabs */}
-                    <div className="mt-7 flex flex-wrap gap-2 border-b border-[#B6A28D]/20 pb-5 md:mt-9">
+                    <div className="mt-7 flex flex-wrap gap-2 border-b border-[#C5A7EC]/20 pb-5 md:mt-9">
 
                       {selected.categories.map(
                         (category, index) => (
@@ -835,8 +835,8 @@ export default function Expertise() {
                             }
                             className={`min-h-[40px] cursor-pointer rounded-full border px-4 py-2 text-[11px] font-medium transition-colors duration-300 md:text-xs ${
                               activeCategory === index
-                                ? "border-[#F0E9DF] bg-[#F0E9DF] text-[#151310]"
-                                : "border-[#B6A28D]/20 text-[#B6A28D] hover:border-[#B6A28D]/70 hover:text-[#F0E9DF]"
+                                ? "border-[#F0E9DF] bg-[#F0E9DF] text-[#171028]"
+                                : "border-[#C5A7EC]/20 text-[#C5A7EC] hover:border-[#C5A7EC]/70 hover:text-[#F0E9DF]"
                             }`}
                           >
                             {category.name}
