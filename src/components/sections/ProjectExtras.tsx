@@ -19,12 +19,14 @@ export default function ProjectExtras({ project }: {project: Project}) {
   const [failed, setFailed] = useState(false);
   const workflow = workflows.find(item => item.match.test(project.title));
   const video = project.videoUrl && isWalkthroughUrl(project.videoUrl) ? project.videoUrl : "";
+  const githubAsset = /^https:\/\/github\.com\/siamfahad\/fahad-portfolio\/releases\/download\/portfolio-media\/([A-Za-z0-9][A-Za-z0-9._-]{0,150}\.mp4)$/i.exec(video);
+  const playbackUrl = githubAsset ? "/api/walkthrough?name=" + encodeURIComponent(githubAsset[1]) : video;
   if (!workflow && !video) return null;
   return (
     <div className="mt-10 space-y-8">
       {video && <section id="project-walkthrough" aria-label="Video walkthrough" className="rounded-xl border border-[#C5A7EC]/20 bg-[#171028] p-4 md:p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-medium"><MonitorPlay size={20}/>Video walkthrough</h3>
-        {playing && !failed ? <video className="aspect-video w-full rounded-lg bg-black" src={video} controls playsInline preload="metadata" poster={project.coverImage || undefined} onError={() => setFailed(true)} aria-label={project.title + " video walkthrough"}>{project.videoCaptionsUrl && <track kind="captions" srcLang="en" label="English" src={project.videoCaptionsUrl}/>}</video> : failed ? <p role="status" className="text-sm text-[#C5A7EC]">This video is currently unavailable. <button className="underline" onClick={() => {setFailed(false);setPlaying(false);}}>Try again</button></p> : <button onClick={() => setPlaying(true)} type="button" className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-[#281b3e] focus-visible:outline">
+        {playing && !failed ? <video className="aspect-video w-full rounded-lg bg-black" controls playsInline preload="metadata" poster={project.coverImage || undefined} onError={() => setFailed(true)} aria-label={project.title + " video walkthrough"}><source src={playbackUrl} type={video.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4"} onError={() => setFailed(true)}/>{project.videoCaptionsUrl && <track kind="captions" srcLang="en" label="English" src={project.videoCaptionsUrl}/>}</video> : failed ? <p role="status" className="text-sm text-[#C5A7EC]">This video is currently unavailable. <button className="underline" onClick={() => {setFailed(false);setPlaying(false);}}>Try again</button>{githubAsset && <> · <a className="underline" href={video} target="_blank" rel="noreferrer">Download video</a></>}</p> : <button onClick={() => setPlaying(true)} type="button" className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-[#281b3e] focus-visible:outline">
           {project.coverImage && <img src={project.coverImage} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40"/>}
           <span className="relative flex items-center gap-3 rounded-full bg-[#f4e9ff] px-5 py-3 text-sm font-semibold text-[#171028]"><Play size={18} fill="currentColor"/>Open walkthrough</span>
         </button>}
