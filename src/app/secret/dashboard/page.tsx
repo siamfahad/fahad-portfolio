@@ -98,6 +98,7 @@ export default function DashboardPage() {
 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [videoProgress, setVideoProgress] = useState<number | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const [error, setError] = useState("");
@@ -1303,8 +1304,8 @@ export default function DashboardPage() {
                   <h3 className="text-lg font-medium">Video walkthrough</h3>
                   <label className={labelClass} htmlFor="walkthrough">Direct MP4 / WebM URL or local path</label>
                   <input id="walkthrough" value={form.videoUrl ?? ""} onChange={(e) => updateField("videoUrl", e.target.value)} placeholder="/videos/project-slug/walkthrough.mp4" className={inputClass}/>
-                  <p className="text-xs leading-relaxed text-[#C5A7EC]">Upload a small MP4 (up to 3 MB) or paste a direct GitHub Releases video URL for larger recordings. The video appears only after you save a published project.</p>
-                  <input type="file" aria-label="Upload walkthrough video" accept="video/mp4" disabled={uploading} onChange={async e=>{const f=e.target.files?.[0];if(!f)return;setUploading(true);try{updateField("videoUrl",await uploadPortfolioMedia(f,"video"))}catch(err){setEditorError(String(err))}finally{setUploading(false)}}}/><a className="block text-xs underline" href="https://github.com/siamfahad/fahad-portfolio/releases" target="_blank" rel="noreferrer">Manage larger videos on GitHub Releases</a><label htmlFor="captions" className={labelClass}>English captions (optional)</label>
+                  <p className="text-xs leading-relaxed text-[#C5A7EC]">Upload an MP4 up to 50 MB or paste a direct GitHub Releases video URL. The video appears only after you save a published project.</p>
+                  <input type="file" aria-label="Upload walkthrough video" accept="video/mp4" disabled={uploading} onChange={async e=>{const f=e.target.files?.[0];if(!f)return;setEditorError("");setUploading(true);setVideoProgress(0);try{updateField("videoUrl",await uploadPortfolioMedia(f,"video",setVideoProgress))}catch(err){setEditorError(String(err))}finally{setUploading(false);setVideoProgress(null);e.target.value=""}}}/>{videoProgress!==null&&<p role="status" className="text-xs text-[#C5A7EC]">{videoProgress>=99?"Finalizing GitHub video…":`Uploading video: ${videoProgress}%`}</p>}<a className="block text-xs underline" href="https://github.com/siamfahad/fahad-portfolio/releases" target="_blank" rel="noreferrer">Manage video files on GitHub Releases</a><label htmlFor="captions" className={labelClass}>English captions (optional)</label>
                   <input id="captions" value={form.videoCaptionsUrl ?? ""} onChange={(e) => updateField("videoCaptionsUrl", e.target.value)} placeholder="/videos/project-slug/captions.vtt" className={inputClass}/>
                 </section>
 

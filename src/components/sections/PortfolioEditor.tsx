@@ -2,7 +2,41 @@
 import {useEffect,useState} from "react";
 import type {PortfolioContent} from "@/lib/portfolio-defaults";
 type Inquiry={id:string;name:string;email:string;message:string;createdAt:number;archived:boolean};
-export async function uploadPortfolioMedia(file:File,kind:"logo"|"video"|"resume"){const f=new FormData();f.append("file",file);f.append("kind",kind);const r=await fetch("/api/admin/media",{method:"POST",body:f});const d=await r.json();if(!r.ok)throw new Error(d.error||"Upload failed");return d.url as string}
+async function mediaResponse(r: Response) {
+ const d = await r.json().catch(() => null);
+ if (!r.ok || !d) throw new Error(d?.error || (r.status === 413 ? "File exceeds the upload size limit." : "Upload failed (HTTP " + r.status + "). Please retry."));
+ return d;
+}
+export async function uploadPortfolioMedia(file:File,kind:"logo"|"video"|"resume",onProgress?:(percent:number)=>void) {
+ if(kind !== "video"){
+  const f=new FormData();f.append("file",file);f.append("kind",kind);
+  const d=await mediaResponse(await fetch("/api/admin/media",{method:"POST",body:f}));
+  return d.url as string;
+ }
+ if(file.size > 50_000_000) throw new Error("MP4 videos must be 50 MB or smaller.");
+ if(file.size < 17 || !/\.mp4$/i.test(file.name)) throw new Error("Select a valid MP4 video.");
+ const prefix=new Uint8Array(await file.slice(0,8).arrayBuffer());
+ if(String.fromCharCode(...prefix.slice(4,8)) !== "ftyp") throw new Error("Select a valid MP4 video.");
+ const endpoint="/api/admin/media/video";
+ let id="";
+ try {
+  const start=await mediaResponse(await fetch(endpoint+"?action=start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({size:file.size})}));
+  if(typeof start.id!=="string"||start.chunkSize!==2_400_000)throw new Error("Unable to start video upload.");
+  id=start.id;
+  for(let offset=0;offset<file.size;offset+=start.chunkSize){
+   const chunk=file.slice(offset,Math.min(offset+start.chunkSize,file.size));
+   await mediaResponse(await fetch(endpoint+"?action=chunk&id="+encodeURIComponent(id)+"&offset="+offset,{method:"POST",body:chunk}));
+   onProgress?.(Math.min(99,Math.round((offset+chunk.size)/file.size*100)));
+  }
+  const result=await mediaResponse(await fetch(endpoint+"?action=finish&id="+encodeURIComponent(id),{method:"POST"}));
+  if(typeof result.url!=="string")throw new Error("Video upload did not return a valid URL.");
+  onProgress?.(100);
+  return result.url as string;
+ }catch(e){
+  if(id) await fetch(endpoint+"?action=cancel&id="+encodeURIComponent(id),{method:"POST"}).catch(()=>{});
+  throw e;
+ }
+}
 const fieldClass="w-full rounded-lg bg-[#171028] border border-[#c5a7ec44] p-3 text-sm";
 function Field({label,value,onChange,multi=false}:{label:string;value:string;onChange:(v:string)=>void;multi?:boolean}){return <label className="grid gap-2 text-sm text-[#dcc5fa]">{label}{multi?<textarea className={fieldClass} rows={4} value={value} onChange={e=>onChange(e.target.value)}/>:<input className={fieldClass} value={value} onChange={e=>onChange(e.target.value)}/>}</label>}
 function Upload({kind,onUrl,onError}:{kind:"logo"|"resume";onUrl:(v:string)=>void;onError:(v:string)=>void}){const [busy,setBusy]=useState(false);return <label className="grid gap-2 text-sm">{busy?"Uploading…":"Upload "+kind+" (max 3 MB)"}<input type="file" disabled={busy} accept={kind==="logo"?"image/png,image/webp,image/jpeg":"application/pdf"} onChange={async e=>{const f=e.target.files?.[0];if(!f)return;setBusy(true);try{onUrl(await uploadPortfolioMedia(f,kind))}catch(err){onError(String(err))}finally{setBusy(false)}}}/></label>}
