@@ -88,7 +88,7 @@ export default function LightTrail() {
             <motion.path
               d={trail.path}
               fill="none"
-              stroke="#D8B58C"
+              stroke="#B98AFF"
               strokeWidth="2"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -120,7 +120,7 @@ export default function LightTrail() {
             <motion.path
               d={trail.path}
               fill="none"
-              stroke="#F2DDC3"
+              stroke="#F1DFFF"
               strokeWidth="0.6"
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"

@@ -72,7 +72,7 @@ export default function SecretPage() {
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-hidden bg-[#151310] text-[#E0D2BF]">
+    <main className="relative flex min-h-dvh flex-col overflow-hidden bg-[#171028] text-[#F4E9FF]">
 
       {/* Background lighting */}
       <div
@@ -88,7 +88,7 @@ export default function SecretPage() {
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage:
-            "linear-gradient(#E0D2BF 1px, transparent 1px), linear-gradient(90deg, #E0D2BF 1px, transparent 1px)",
+            "linear-gradient(#F4E9FF 1px, transparent 1px), linear-gradient(90deg, #F4E9FF 1px, transparent 1px)",
           backgroundSize: "80px 80px",
         }}
       />
@@ -98,7 +98,7 @@ export default function SecretPage() {
 
         <Link
           href="/"
-          className="group flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#B6A28D]"
+          className="group flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#C5A7EC]"
         >
           <ArrowLeft
             size={16}
@@ -107,7 +107,7 @@ export default function SecretPage() {
           Back to portfolio
         </Link>
 
-        <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#887B6C]">
+        <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#AFA0C2]">
           <LockKeyhole size={12} />
           Private access
         </span>
@@ -133,27 +133,27 @@ export default function SecretPage() {
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8 }}
-              className="mb-8 flex h-20 w-20 items-center justify-center rounded-full border border-[#B6A28D]/20 bg-[#B6A28D]/5"
+              className="mb-8 flex h-20 w-20 items-center justify-center rounded-full border border-[#C5A7EC]/20 bg-[#C5A7EC]/5"
             >
               <Fingerprint
                 size={36}
                 strokeWidth={1}
-                className="text-[#B6A28D]"
+                className="text-[#C5A7EC]"
               />
             </motion.div>
 
-            <span className="mb-5 text-[10px] uppercase tracking-[0.4em] text-[#B6A28D]">
+            <span className="mb-5 text-[10px] uppercase tracking-[0.4em] text-[#C5A7EC]">
               The private workspace
             </span>
 
             <h1 className="text-[clamp(3rem,7vw,5rem)] font-medium leading-[0.95] tracking-[-0.07em]">
               Behind the
-              <span className="block font-serif italic text-[#B6A28D]">
+              <span className="block font-serif italic text-[#C5A7EC]">
                 scenes.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[300px] text-sm leading-relaxed text-[#95897B]">
+            <p className="mt-6 max-w-[300px] text-sm leading-relaxed text-[#BDAAD0]">
               A private space to manage my work,
               ideas and digital creations.
             </p>
@@ -165,16 +165,16 @@ export default function SecretPage() {
             <div>
               <label
                 htmlFor="passcode"
-                className="mb-3 block text-[10px] uppercase tracking-[0.25em] text-[#B6A28D]"
+                className="mb-3 block text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC]"
               >
                 Access code
               </label>
 
-              <div className="flex items-center gap-4 rounded-xl border border-[#B6A28D]/20 bg-black/15 px-5 transition-colors focus-within:border-[#B6A28D]/70">
+              <div className="flex items-center gap-4 rounded-xl border border-[#C5A7EC]/20 bg-black/15 px-5 transition-colors focus-within:border-[#C5A7EC]/70">
 
                 <LockKeyhole
                   size={17}
-                  className="shrink-0 text-[#887B6C]"
+                  className="shrink-0 text-[#AFA0C2]"
                 />
 
                 <input
@@ -189,7 +189,7 @@ export default function SecretPage() {
                   autoComplete="current-password"
                   maxLength={128}
                   required
-                  className="min-w-0 flex-1 bg-transparent py-5 text-sm text-[#E0D2BF] outline-none placeholder:text-[#665D52]"
+                  className="min-w-0 flex-1 bg-transparent py-5 text-sm text-[#F4E9FF] outline-none placeholder:text-[#847098]"
                 />
 
                 <button
@@ -198,7 +198,7 @@ export default function SecretPage() {
                     visible ? "Hide passcode" : "Show passcode"
                   }
                   onClick={() => setVisible(!visible)}
-                  className="text-[#887B6C] transition-colors hover:text-[#E0D2BF]"
+                  className="text-[#AFA0C2] transition-colors hover:text-[#F4E9FF]"
                 >
                   {visible ? (
                     <EyeOff size={18} />
@@ -225,7 +225,7 @@ export default function SecretPage() {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={loading || !passcode.trim()}
-              className="group flex w-full items-center justify-between rounded-full bg-[#E0D2BF] py-3 pl-7 pr-3 text-[#151310] transition-colors hover:bg-[#F0E9DF] disabled:cursor-not-allowed disabled:opacity-50"
+              className="group flex w-full items-center justify-between rounded-full bg-[#F4E9FF] py-3 pl-7 pr-3 text-[#171028] transition-colors hover:bg-[#F0E9DF] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span className="text-sm font-medium">
                 {loading
@@ -233,7 +233,7 @@ export default function SecretPage() {
                   : "Unlock workspace"}
               </span>
 
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#151310] text-[#E0D2BF]">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#171028] text-[#F4E9FF]">
                 {loading ? (
                   <Loader2
                     size={18}
@@ -250,8 +250,8 @@ export default function SecretPage() {
 
           </form>
 
-          <div className="mt-9 flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.2em] text-[#776B5D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B6A28D]" />
+          <div className="mt-9 flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.2em] text-[#A18ABF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C5A7EC]" />
             Authorized access only
           </div>
 
@@ -259,12 +259,12 @@ export default function SecretPage() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 flex items-center justify-between border-t border-[#B6A28D]/10 px-6 py-6 md:px-14">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-[#887B6C]">
+      <footer className="relative z-10 flex items-center justify-between border-t border-[#C5A7EC]/10 px-6 py-6 md:px-14">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-[#AFA0C2]">
           Fahad Siam
         </span>
 
-        <span className="text-[10px] uppercase tracking-[0.2em] text-[#887B6C]">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-[#AFA0C2]">
           Private workspace
         </span>
       </footer>

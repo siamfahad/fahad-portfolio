@@ -58,7 +58,7 @@ export default function AnimatedName() {
         >
           {/* Main wordmark */}
           <g
-            fill="#B6A28D"
+            fill="#C5A7EC"
             fontFamily="Arial, Helvetica, sans-serif"
             fontWeight="600"
             letterSpacing="-6"
@@ -86,7 +86,7 @@ export default function AnimatedName() {
 
           {/* Japanese signature */}
           <g
-            fill="#B6A28D"
+            fill="#C5A7EC"
             fontFamily="'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif"
             fontSize="15"
             fontWeight="400"

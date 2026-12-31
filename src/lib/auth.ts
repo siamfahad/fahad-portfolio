@@ -38,7 +38,7 @@ function secureCompare(a: string, b: string) {
 export function verifyPasscode(passcode: string) {
   const expected = process.env.ADMIN_PASSCODE;
 
-  if (!expected || typeof passcode !== "string") {
+  if ((process.env.PORTFOLIO_ADMIN_ENABLED !== "true" || process.env.PORTFOLIO_DATA_ENABLED !== "true") || !expected || typeof passcode !== "string") {
     return false;
   }
 
@@ -82,6 +82,7 @@ export async function createSession() {
 
 // Verify the current session
 export async function verifySession() {
+  if ((process.env.PORTFOLIO_ADMIN_ENABLED !== "true" || process.env.PORTFOLIO_DATA_ENABLED !== "true")) return false;
   // Ensure authentication runs at request time.
   // Required for Next.js Cache Components.
   await connection();

@@ -36,7 +36,7 @@ export default function LiveClock() {
         delay: 0.8,
         ease: "easeOut",
       }}
-      className="flex select-none flex-col items-center gap-1.5 text-[#D8C5AE]"
+      className="flex select-none flex-col items-center gap-1.5 text-[#DCC5FA]"
     >
       <div className="flex items-center gap-2 font-mono text-[11px] font-medium tabular-nums tracking-[0.08em]">
         <span className="opacity-50">[</span>

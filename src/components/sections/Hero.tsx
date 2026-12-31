@@ -1,184 +1,46 @@
-
 "use client";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import dynamic from "next/dynamic";
+import {useCallback,useEffect,useRef,useState,Component,type ReactNode,type PointerEvent} from "react";
+import {ArrowUpRight,Download,Code2,Boxes,Database,MessageCircle,ArrowRight} from "lucide-react";
+import AskSiam from "./AskSiam";
+import type {KnowledgeEntry} from "@/lib/assistant-knowledge";
+import {useReducedMotion} from "@/hooks/useReducedMotion";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import LightTrail from "@/components/animations/LightTrail";
-
-function CinematicText({
-  text,
-  delay = 0,
-}: {
-  text: string;
-  delay?: number;
-}) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <span className="block whitespace-nowrap" aria-label={text}>
-      {text.split("").map((letter, index) => (
-        <motion.span
-          key={index}
-          aria-hidden="true"
-          initial={{
-            opacity: 0,
-            y: reduceMotion ? 0 : 12,
-            filter: reduceMotion ? "blur(0px)" : "blur(8px)",
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            filter: "blur(0px)",
-          }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.9,
-            delay: reduceMotion ? 0 : delay + index * 0.045,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="inline-block"
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
-      ))}
-    </span>
-  );
+const DeveloperScene=dynamic(()=>import("./DeveloperScene"),{ssr:false});
+type SceneState="loading"|"live"|"fallback";
+function SceneFallback({openChat}:{openChat:()=>void}){
+ return <div className="workstation-fallback">
+   <div className="fallback-orbit"/><div className="fallback-pedestal"/>
+   <div className="fallback-character"><div className="fallback-antenna"/><div className="fallback-head"><div className="fallback-visor"><i/><i/></div></div><div className="fallback-torso"><Code2 size={34}/></div><div className="fallback-arm left"/><div className="fallback-arm right"/></div>
+   <div className="fallback-desk"/><button type="button" className="fallback-monitor fallback-ask" aria-label="Open Ask Siam assistant" onClick={openChat}><span>Ask Siam</span><small>Ask about Siam… ➤</small></button>
+   <div className="fallback-keyboard"/><div className="fallback-panel"><Code2 size={22}/><i/><i/><i/></div><div className="fallback-cube"><Boxes size={30}/></div>
+ </div>
 }
-
-export default function Hero() {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <section
-      id="home"
-      className="relative isolate flex min-h-[max(620px,80svh)] md:min-h-[max(680px,88svh)] items-center justify-center overflow-hidden bg-[#151310]"
-    >
-      <h1 className="sr-only">Fahad Siam — Software Developer and Manufacturing Professional</h1>
-      {/* Cinematic background image */}
-      <motion.div
-        initial={{
-          opacity: 0,
-          scale: reduceMotion ? 1 : 1.06,
-        }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{
-          duration: reduceMotion ? 0 : 2.2,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="absolute inset-0 -z-30"
-      >
-        <Image
-          src="/hero-cover.webp"
-          alt="Software development and precision woodworking"
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </motion.div>
-
-      {/* Background colour overlay */}
-      <div className="absolute inset-0 -z-20 bg-black/25" />
-
-      {/* Cinematic lighting */}
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          background: `
-            radial-gradient(
-              ellipse at center,
-              rgba(0,0,0,0.48),
-              transparent 65%
-            ),
-            linear-gradient(
-              to bottom,
-              rgba(0,0,0,0.45),
-              transparent 25%,
-              transparent 75%,
-              rgba(0,0,0,0.65)
-            )
-          `,
-        }}
-      />
-
-      {/* Animated flowing light streaks */}
-      <div className="hidden md:block"><LightTrail /></div>
-
-      {/* Main cinematic typography */}
-      <div className="relative z-10 flex flex-col items-center px-6 text-center text-[#E0D2BF]">
-
-        {/* Software development */}
-        <div className="text-[13px] font-normal uppercase leading-[2.1] tracking-[0.45em] sm:text-[17px] md:text-[21px]">
-          <CinematicText text="SOFTWARE" delay={0.5} />
-          <CinematicText text="DEVELOPMENT" delay={0.8} />
-        </div>
-
-        {/* Animated diagonal divider */}
-        <div className="my-8 flex h-14 items-center justify-center md:my-10 md:h-20">
-          <div className="rotate-45">
-            <motion.div
-              initial={{
-                scaleY: 0,
-                opacity: 0,
-              }}
-              animate={{
-                scaleY: 1,
-                opacity: 1,
-              }}
-              transition={{
-                duration: reduceMotion ? 0 : 1,
-                delay: reduceMotion ? 0 : 1.5,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="h-14 w-px origin-bottom bg-[#D8C5AE] md:h-20"
-            />
-          </div>
-        </div>
-
-        {/* Manufacturing expertise */}
-        <div className="text-[10px] font-normal uppercase leading-[2.5] tracking-[0.35em] sm:text-[13px] md:text-[16px]">
-          <CinematicText text="CABINETRY" delay={1.9} />
-          <CinematicText text="EDGEBANDING" delay={2.1} />
-          <CinematicText text="CNC & PANEL SAW" delay={2.3} />
-          <CinematicText text="MANUFACTURING" delay={2.5} />
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: reduceMotion ? 0 : 1,
-          delay: reduceMotion ? 0 : 3.2,
-        }}
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-4"
-      >
-        <span className="whitespace-nowrap text-[10px] uppercase tracking-[0.3em] text-[#D8C5AE]/80">
-          Scroll to explore
-        </span>
-
-        <div className="relative h-12 w-px overflow-hidden bg-[#D8C5AE]/15">
-          <motion.div
-            initial={{
-              y: reduceMotion ? "0%" : "-100%",
-            }}
-            animate={{
-              y: reduceMotion ? "0%" : ["-100%", "100%"],
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 1.8,
-              repeat: reduceMotion ? 0 : Infinity,
-              ease: "easeInOut",
-              repeatDelay: 0.3,
-            }}
-            className="absolute inset-0 bg-[#D8C5AE]"
-          />
-        </div>
-      </motion.div>
-    </section>
-  );
+class SceneBoundary extends Component<{children:ReactNode;onFailure:()=>void},{failed:boolean}>{
+ state={failed:false};static getDerivedStateFromError(){return {failed:true}}componentDidCatch(){this.props.onFailure()}render(){return this.state.failed?null:this.props.children}
+}
+export default function Hero({name,headline,specialties,bio,knowledge}:{name:string;headline:string;specialties:string[];bio:string;knowledge:KnowledgeEntry[]}){
+ const reduced=useReducedMotion();const art=useRef<HTMLDivElement>(null);const [visible,setVisible]=useState(true);const [started,setStarted]=useState(false);const [active,setActive]=useState(0);const [preference,setPreference]=useState<boolean|null>(null);const [tabVisible,setTabVisible]=useState(true);const [scene,setScene]=useState<SceneState>("loading");
+ const [chatOpen,setChatOpen]=useState(false),[preview,setPreview]=useState("");const openChat=useCallback(()=>setChatOpen(true),[]);
+ const motion=preference??!reduced;const running=motion&&visible&&tabVisible&&!chatOpen;
+ const report=useCallback((state:"live"|"fallback")=>setScene(state),[]);
+ const failure=useCallback(()=>report("fallback"),[report]);
+ useEffect(()=>{
+  const node=art.current;if(!node)return;setStarted(true);
+  if(typeof IntersectionObserver==="undefined")return;
+  const o=new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{rootMargin:"120px"});o.observe(node);
+  const onVisibility=()=>setTabVisible(!document.hidden);document.addEventListener("visibilitychange",onVisibility);onVisibility();
+  return()=>{o.disconnect();document.removeEventListener("visibilitychange",onVisibility)};
+ },[]);
+ useEffect(()=>{if(!running||specialties.length<2)return;const t=setInterval(()=>setActive(a=>(a+1)%specialties.length),2500);return()=>clearInterval(t)},[running,specialties.length]);
+ function move(e:PointerEvent<HTMLDivElement>){if(!running||!art.current)return;const r=e.currentTarget.getBoundingClientRect();art.current.style.setProperty("--mx",String((e.clientX-r.left)/r.width-.5));art.current.style.setProperty("--my",String((e.clientY-r.top)/r.height-.5))}
+ function reset(){art.current?.style.setProperty("--mx","0");art.current?.style.setProperty("--my","0")}
+ return <section id="home" className="studio-hero"><div className="studio-hero-copy"><p className="hero-location"><span/>TORONTO, CANADA</p><h1>{name.split(" ").slice(0,-1).join(" ")}<br/><em>{name.split(" ").at(-1)}.</em></h1><h2>{headline}</h2><p className="hero-specialty" key={active}>{specialties[active]||specialties[0]}</p><p className="hero-bio">{bio}</p><div className="hero-actions"><a href="#projects" className="glass-action glass-primary">Explore my work <ArrowUpRight size={17}/></a><a href="/api/resume" className="glass-action"><Download size={16}/> Download Resume</a><a href="#collaboration" className="glass-action">Let's Collaborate <ArrowUpRight size={16}/></a></div></div>
+ <div ref={art} className="studio-art workstation-art" data-renderer={scene} data-motion={running?"running":"paused"} onPointerMove={move} onPointerLeave={reset}>
+   <span className="art-grid"/><div className="workstation-glow"/>
+   <div className="art-tag art-tag-a"><Code2 size={17}/> Software</div><div className="art-tag art-tag-b"><Boxes size={17}/> Manufacturing</div><div className="art-tag art-tag-c"><Database size={17}/> Systems</div>
+   {scene!=="live"&&<SceneFallback openChat={openChat}/>}
+   {started&&scene!=="fallback"&&<div className="workstation-canvas"><SceneBoundary onFailure={failure}><DeveloperScene running={running} report={report} openChat={openChat} preview={preview}/></SceneBoundary></div>}
+   <div className="workstation-controls"><span className="workstation-status"><i/>{scene==="live"?"3D workstation":scene==="fallback"?"Illustrated workstation":"Loading workstation"}</span><button type="button" className="workstation-chat-launch" onClick={openChat}><MessageCircle size={15}/> Ask Siam <ArrowRight size={14}/></button></div>
+ </div><AskSiam knowledge={knowledge} open={chatOpen} onClose={()=>setChatOpen(false)} motion={motion} onMotion={()=>setPreference(!motion)} onAnswer={setPreview}/></section>
 }

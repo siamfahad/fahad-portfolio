@@ -48,7 +48,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative isolate overflow-hidden bg-[#151310] px-6 pb-20 pt-24 text-[#E0D2BF] md:px-14 md:pb-28 md:pt-28"
+      className="relative isolate overflow-hidden bg-[#171028] px-6 pb-20 pt-24 text-[#F4E9FF] md:px-14 md:pb-28 md:pt-28"
     >
 
       {/* Atmospheric background */}
@@ -69,12 +69,12 @@ export default function About() {
       <div className="mx-auto max-w-[1600px]">
 
         {/* Section identification */}
-        <div className="flex items-center justify-between pb-5 text-[10px] uppercase tracking-[0.25em] text-[#B6A28D] md:text-xs">
+        <div className="flex items-center justify-between pb-5 text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC] md:text-xs">
           <span>01 / About me</span>
         </div>
 
         {/* Horizontal divider */}
-        <div className="h-px w-full bg-[#B6A28D]/25" />
+        <div className="h-px w-full bg-[#C5A7EC]/25" />
 
         {/* Editorial heading */}
         <h2 className="my-10 text-[clamp(2.75rem,10vw,8rem)] font-medium uppercase leading-[0.95] tracking-[-0.065em] md:my-12">
@@ -115,7 +115,7 @@ export default function About() {
             className="md:col-span-4"
           >
 
-            <div className="space-y-2 text-[10px] uppercase leading-relaxed tracking-[0.2em] text-[#B6A28D] md:text-xs">
+            <div className="space-y-2 text-[10px] uppercase leading-relaxed tracking-[0.2em] text-[#C5A7EC] md:text-xs">
               <p>The digital.</p>
               <p>The physical.</p>
               <p>The space between.</p>
@@ -142,14 +142,14 @@ export default function About() {
             className="space-y-6 md:col-span-8"
           >
 
-            <p className="max-w-4xl text-xl font-light leading-[1.5] tracking-[-0.025em] text-[#E0D2BF] md:text-3xl lg:text-4xl">
+            <p className="max-w-4xl text-xl font-light leading-[1.5] tracking-[-0.025em] text-[#F4E9FF] md:text-3xl lg:text-4xl">
               I&apos;m Fahad Siam, a software developer and
               manufacturing professional based in Toronto,
               Canada. My work connects digital innovation
               with real-world precision.
             </p>
 
-            <p className="max-w-2xl text-base font-light leading-[1.8] text-[#B6A28D] md:text-lg">
+            <p className="max-w-2xl text-base font-light leading-[1.8] text-[#C5A7EC] md:text-lg">
               From writing code to operating industrial
               machinery, I am driven by curiosity,
               craftsmanship and the desire to build things
@@ -159,7 +159,7 @@ export default function About() {
               creative instinct.
             </p>
 
-            <p className="max-w-2xl text-base font-light leading-[1.8] text-[#B6A28D] md:text-lg">
+            <p className="max-w-2xl text-base font-light leading-[1.8] text-[#C5A7EC] md:text-lg">
               My background in computer programming,
               database development, cabinetry and precision
               manufacturing gives me a perspective that

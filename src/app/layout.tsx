@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { title: "Fahad Siam — Software & Manufacturing", description, url: siteUrl, type: "website", siteName: "Fahad Siam", images: [{ url: "/hero-cover.webp", alt: "Software development and precision woodworking" }] },
   twitter: { card: "summary_large_image", title: "Fahad Siam — Software & Manufacturing", description, images: ["/hero-cover.webp"] },
-  robots: { index: true, follow: true },
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : { index: true, follow: true },
   icons: { icon: "/icon.svg" },
 };
 

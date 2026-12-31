@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import ProjectExtras from "./ProjectExtras";
+import {isWalkthroughUrl} from "@/lib/media";
 import type { Project } from "@/lib/projects";
 
 const technologyIcons: Record<string, string> = {
@@ -59,11 +60,11 @@ function Technology({ name }: { name: string }) {
   const icon = technologyIcons[name.toLowerCase().trim()];
 
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-[#B6A28D]/15 px-2.5 py-1.5 text-[10px] text-[#B6A28D]">
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A7EC]/15 px-2.5 py-1.5 text-[10px] text-[#C5A7EC]">
       {icon && (
         <i
           aria-hidden="true"
-          className={`devicon-${icon} text-base`}
+          className={`devicon-${icon} colored text-base`}
         />
       )}
       {name}
@@ -79,9 +80,9 @@ function ProjectLinks({ project }: { project: Project }) {
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "#000000" }} className="group inline-flex items-center gap-2 rounded-full bg-[#E0D2BF] px-4 py-2.5 text-xs font-semibold !text-black transition-colors hover:bg-white hover:!text-black"
+          className="glass-action glass-primary group"
         >
-          <Globe size={14} style={{ color: "#000000" }} />
+          <Globe size={14} />
           Live website
           <ArrowUpRight
             size={15}
@@ -95,10 +96,10 @@ function ProjectLinks({ project }: { project: Project }) {
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 rounded-full border border-[#B6A28D]/25 px-5 py-3 text-xs text-[#E0D2BF] transition-colors hover:bg-[#B6A28D]/10"
+          className="glass-action"
         >
           <GitBranch size={15} />
-          Source code
+          GitHub
           <ArrowUpRight size={14} />
         </a>
       )}
@@ -227,7 +228,7 @@ function ProjectSlideshow({
         ref={containerRef}
         role="group"
         aria-label={project.title + " image gallery"}
-        className="relative aspect-video w-full overflow-hidden rounded-lg border border-[#B6A28D]/10 bg-[#211C17]"
+        className="relative aspect-video w-full overflow-hidden rounded-lg border border-[#C5A7EC]/10 bg-[#281b3e]"
       >
         <button
           type="button"
@@ -357,7 +358,7 @@ function ProjectSlideshow({
               />
             </AnimatePresence>
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 text-[#887B6C]">
+            <div className="flex h-full flex-col items-center justify-center gap-3 text-[#AFA0C2]">
               <Layers size={32} strokeWidth={1} />
 
               <span className="text-xs">
@@ -395,7 +396,7 @@ function ProjectSlideshow({
           onClick={onOpen}
           aria-label="Open project details"
           style={{ color: "#000000" }}
-          className="absolute bottom-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#E0D2BF] transition-transform hover:rotate-12"
+          className="absolute bottom-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F4E9FF] transition-transform hover:rotate-12"
         >
           <ArrowUpRight size={18} strokeWidth={1.5} />
         </button>
@@ -417,10 +418,10 @@ function ProjectSlideshow({
                 }}
                 className="flex min-w-0 flex-1 items-center py-2"
               >
-                <span className="relative block h-[2px] w-full overflow-hidden rounded-full bg-[#B6A28D]/20">
+                <span className="relative block h-[2px] w-full overflow-hidden rounded-full bg-[#C5A7EC]/20">
                   {active === index && (
                     <motion.span
-                      className="absolute inset-y-0 left-0 bg-[#E0D2BF]"
+                      className="absolute inset-y-0 left-0 bg-[#F4E9FF]"
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
                       transition={{
@@ -435,11 +436,11 @@ function ProjectSlideshow({
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[10px] tracking-wide text-[#A99B8A]">
+            <span className="text-[10px] tracking-wide text-[#BBAACD]">
               Swipe to explore
             </span>
 
-            <span className="text-[10px] tabular-nums tracking-wider text-[#A99B8A]">
+            <span className="text-[10px] tabular-nums tracking-wider text-[#BBAACD]">
               {String(active + 1).padStart(2, "0")}
               {" / "}
               {String(count).padStart(2, "0")}
@@ -580,14 +581,14 @@ export default function Projects({
     <>
       <section
         id="projects"
-        className="relative scroll-mt-24 overflow-hidden bg-[#151310] px-6 py-20 text-[#E0D2BF] md:px-14 md:py-28"
+        className="relative scroll-mt-24 overflow-hidden bg-[#171028] px-6 py-20 text-[#F4E9FF] md:px-14 md:py-28"
       >
         <div className="mx-auto max-w-[1320px]">
 
           {/* Section heading */}
-          <div className="mb-16 flex items-center justify-between border-t border-[#B6A28D]/20 pt-6">
+          <div className="mb-16 flex items-center justify-between border-t border-[#C5A7EC]/20 pt-6">
 
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#B6A28D]">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC]">
               02 / Selected projects
             </span>
 
@@ -608,7 +609,7 @@ export default function Projects({
               className="text-[clamp(3.5rem,8vw,8rem)] font-medium leading-[0.85] tracking-[-0.085em]"
             >
               Selected
-              <span className="block font-serif italic tracking-[-0.07em] text-[#B6A28D]">
+              <span className="block font-serif italic tracking-[-0.07em] text-[#C5A7EC]">
                 works.
               </span>
             </motion.h2>
@@ -618,7 +619,7 @@ export default function Projects({
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.2 }}
-              className="max-w-[330px] text-sm leading-[1.9] text-[#A99B8A] md:pb-3"
+              className="max-w-[330px] text-sm leading-[1.9] text-[#BBAACD] md:pb-3"
             >
               A collection of digital experiences,
               experiments and ideas brought to life through
@@ -644,7 +645,7 @@ export default function Projects({
                       animate={{ opacity: 1, y: 0 }}
                       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
                       transition={{ duration: reduceMotion ? 0 : 0.4 }}
-                      className="group flex min-w-0 flex-col border-t border-[#B6A28D]/15 pt-5"
+                      className="group flex min-w-0 flex-col border-t border-[#C5A7EC]/15 pt-5"
                     >
                       <ProjectSlideshow
                         project={project}
@@ -658,12 +659,12 @@ export default function Projects({
                           onClick={() => openProject(project)}
                           className="mb-3 text-left"
                         >
-                          <h3 className="break-words text-[clamp(1.5rem,2.5vw,2.6rem)] font-medium leading-tight tracking-[-0.045em] text-[#E0D2BF] transition-colors hover:text-[#B6A28D]">
+                          <h3 className="break-words text-[clamp(1.5rem,2.5vw,2.6rem)] font-medium leading-tight tracking-[-0.045em] text-[#F4E9FF] transition-colors hover:text-[#C5A7EC]">
                             {project.title}
                           </h3>
                         </button>
 
-                        <p className="mb-5 line-clamp-2 min-h-[44px] text-sm leading-relaxed text-[#A99B8A]">
+                        <p className="mb-5 line-clamp-2 min-h-[44px] text-sm leading-relaxed text-[#BBAACD]">
                           {project.tagline || project.description || "Explore the project."}
                         </p>
 
@@ -683,7 +684,7 @@ export default function Projects({
                               type="button"
                               onClick={() => openProject(project)}
                               aria-label="View all technologies"
-                              className="rounded-full border border-[#B6A28D]/20 px-3 py-2 text-[10px] text-[#B6A28D] transition-colors hover:bg-[#B6A28D]/10"
+                              className="rounded-full border border-[#C5A7EC]/20 px-3 py-2 text-[10px] text-[#C5A7EC] transition-colors hover:bg-[#C5A7EC]/10"
                             >
                               +{project.technologies.length - 5}
                             </button>
@@ -691,17 +692,18 @@ export default function Projects({
                         </div>
 
                         {/* Project actions */}
-                        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[#B6A28D]/10 pt-4">
+                        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[#C5A7EC]/10 pt-4">
                           <ProjectLinks project={project} />
 
                           <button
                             type="button"
                             onClick={() => openProject(project)}
-                            className="inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-xs text-[#B6A28D] transition-colors hover:text-[#E0D2BF]"
+                            className="glass-action"
                           >
                             Details
                             <ArrowUpRight size={14} />
                           </button>
+                          {project.videoUrl && isWalkthroughUrl(project.videoUrl) && <button type="button" className="glass-action" onClick={()=>{openProject(project);setTimeout(()=>document.getElementById("project-walkthrough")?.scrollIntoView({block:"center",behavior:"smooth"}),350)}}><Play size={14}/>Watch Walkthrough</button>}
                         </div>
                       </div>
                     </motion.article>
@@ -711,8 +713,8 @@ export default function Projects({
 
               {/* More projects */}
               {projects.length > 4 && (
-                <div className="mt-16 flex flex-col items-center gap-4 border-t border-[#B6A28D]/15 pt-10">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#887B6C]">
+                <div className="mt-16 flex flex-col items-center gap-4 border-t border-[#C5A7EC]/15 pt-10">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#AFA0C2]">
                     Showing {visibleProjects.length} of {projects.length} projects
                   </p>
 
@@ -721,7 +723,7 @@ export default function Projects({
                     aria-expanded={showAll}
                     whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => setShowAll(!showAll)}
-                    className="group flex items-center gap-6 rounded-full border border-[#B6A28D]/30 px-7 py-3.5 text-sm text-[#E0D2BF] transition-colors hover:bg-[#B6A28D]/10"
+                    className="group flex items-center gap-6 rounded-full border border-[#C5A7EC]/30 px-7 py-3.5 text-sm text-[#F4E9FF] transition-colors hover:bg-[#C5A7EC]/10"
                   >
                     {showAll
                       ? "Show less"
@@ -738,24 +740,24 @@ export default function Projects({
               )}
             </>
           ) : (
-            <div className="flex min-h-[220px] flex-col items-center justify-center border-y border-[#B6A28D]/15 text-center">
+            <div className="flex min-h-[220px] flex-col items-center justify-center border-y border-[#C5A7EC]/15 text-center">
               <Layers
                 size={32}
                 strokeWidth={1}
-                className="mb-5 text-[#B6A28D]"
+                className="mb-5 text-[#C5A7EC]"
               />
 
-              <p className="font-serif text-3xl italic text-[#B6A28D]">
+              <p className="font-serif text-3xl italic text-[#C5A7EC]">
                 More work is on the way.
               </p>
 
-              <p className="mt-4 text-xs text-[#887B6C]">
+              <p className="mt-4 text-xs text-[#AFA0C2]">
                 New projects will appear here soon.
               </p>
             </div>
           )}
 
-          <div className="mt-24 flex items-center justify-between border-t border-[#B6A28D]/15 pt-6 text-[10px] uppercase tracking-[0.2em] text-[#887B6C]">
+          <div className="mt-24 flex items-center justify-between border-t border-[#C5A7EC]/15 pt-6 text-[10px] uppercase tracking-[0.2em] text-[#AFA0C2]">
 
             <span>End of selected works</span>
 
@@ -797,13 +799,13 @@ export default function Projects({
                 ease: [0.22, 1, 0.36, 1],
               }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[92dvh] w-full max-w-[1150px] overflow-y-auto rounded-2xl border border-[#B6A28D]/20 bg-[#1B1814] text-[#E0D2BF] outline-none"
+              className="relative max-h-[92dvh] w-full max-w-[1150px] overflow-y-auto rounded-2xl border border-[#C5A7EC]/20 bg-[#241735] text-[#F4E9FF] outline-none"
             >
 
               {/* Modal header */}
-              <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#B6A28D]/10 bg-[#1B1814]/95 px-6 py-5 backdrop-blur-xl md:px-10">
+              <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#C5A7EC]/10 bg-[#241735]/95 px-6 py-5 backdrop-blur-xl md:px-10">
 
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#B6A28D]">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC]">
                   Project overview
                 </span>
 
@@ -811,7 +813,7 @@ export default function Projects({
                   type="button"
                   onClick={closeProject}
                   aria-label="Close project"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B6A28D]/20 transition-colors hover:bg-[#B6A28D]/10"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5A7EC]/20 transition-colors hover:bg-[#C5A7EC]/10"
                 >
                   <X size={18} />
                 </button>
@@ -830,7 +832,7 @@ export default function Projects({
                 </h2>
 
                 {selected.tagline && (
-                  <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#A99B8A]">
+                  <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#BBAACD]">
                     {selected.tagline}
                   </p>
                 )}
@@ -840,7 +842,7 @@ export default function Projects({
 
                   {gallery.length > 0 ? (
                     <>
-                      <div className="relative overflow-hidden rounded-xl bg-[#151310]">
+                      <div className="relative overflow-hidden rounded-xl bg-[#171028]">
 
                         <AnimatePresence mode="wait">
                           <motion.img
@@ -897,7 +899,7 @@ export default function Projects({
                               aria-pressed={activeImage === index}
                               className={`w-24 shrink-0 overflow-hidden rounded-lg border transition-opacity md:w-32 ${
                                 activeImage === index
-                                  ? "border-[#E0D2BF] opacity-100"
+                                  ? "border-[#F4E9FF] opacity-100"
                                   : "border-transparent opacity-50 hover:opacity-100"
                               }`}
                             >
@@ -915,11 +917,11 @@ export default function Projects({
 
                     </>
                   ) : (
-                    <div className="flex aspect-video items-center justify-center rounded-xl bg-[#151310]">
+                    <div className="flex aspect-video items-center justify-center rounded-xl bg-[#171028]">
                       <ImageIcon
                         size={40}
                         strokeWidth={1}
-                        className="text-[#887B6C]"
+                        className="text-[#AFA0C2]"
                       />
                     </div>
                   )}
@@ -929,15 +931,15 @@ export default function Projects({
                 <ProjectExtras key={selected.id} project={selected} />
 
                 {/* Project information */}
-                <div className="mt-12 grid gap-12 border-t border-[#B6A28D]/15 pt-10 lg:grid-cols-[1.3fr_1fr]">
+                <div className="mt-12 grid gap-12 border-t border-[#C5A7EC]/15 pt-10 lg:grid-cols-[1.3fr_1fr]">
 
                   <div>
 
-                    <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-[#B6A28D]">
+                    <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC]">
                       01 / About the project
                     </p>
 
-                    <p className="whitespace-pre-wrap text-sm leading-[1.9] text-[#C4B6A5] md:text-base">
+                    <p className="whitespace-pre-wrap text-sm leading-[1.9] text-[#D8C9E8] md:text-base">
                       {selected.description ||
                         selected.tagline ||
                         "Project details coming soon."}
@@ -946,7 +948,7 @@ export default function Projects({
                     {selected.features.length > 0 && (
                       <div className="mt-10">
 
-                        <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-[#B6A28D]">
+                        <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC]">
                           02 / Key features
                         </p>
 
@@ -956,14 +958,14 @@ export default function Projects({
                             (feature, index) => (
                               <div
                                 key={index}
-                                className="flex items-start gap-3 border-b border-[#B6A28D]/10 pb-4"
+                                className="flex items-start gap-3 border-b border-[#C5A7EC]/10 pb-4"
                               >
                                 <ArrowUpRight
                                   size={15}
-                                  className="mt-1 shrink-0 text-[#B6A28D]"
+                                  className="mt-1 shrink-0 text-[#C5A7EC]"
                                 />
 
-                                <p className="text-sm leading-relaxed text-[#C4B6A5]">
+                                <p className="text-sm leading-relaxed text-[#D8C9E8]">
                                   {feature}
                                 </p>
                               </div>
@@ -981,7 +983,7 @@ export default function Projects({
 
                     {selected.technologies.length > 0 && (
                       <>
-                        <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-[#B6A28D]">
+                        <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-[#C5A7EC]">
                           Technology stack
                         </p>
 
@@ -1010,12 +1012,12 @@ export default function Projects({
 
                 </div>
 
-                <div className="mt-12 flex justify-end border-t border-[#B6A28D]/15 pt-6">
+                <div className="mt-12 flex justify-end border-t border-[#C5A7EC]/15 pt-6">
 
                   <button
                     type="button"
                     onClick={closeProject}
-                    className="rounded-full border border-[#B6A28D]/25 px-6 py-3 text-xs transition-colors hover:bg-[#B6A28D]/10"
+                    className="rounded-full border border-[#C5A7EC]/25 px-6 py-3 text-xs transition-colors hover:bg-[#C5A7EC]/10"
                   >
                     Close project
                   </button>

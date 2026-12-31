@@ -268,7 +268,7 @@ export async function updateProject(
       updatedAt: Date.now(),
     };
 
-    transaction.set(ref, updated);
+    transaction.set(ref, updated, { merge: true });
 
     return updated;
   });

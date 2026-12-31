@@ -1,7 +1,5 @@
 import type { Project } from "./projects";
-
-// Existing public screenshots, only used before Firebase has been configured.
-// This is not a database seed and never writes to Firestore.
+// Repository-based previews, never written to Firebase.
 export const projectPreviews: Project[] = [
   {
     "id": "preview-buildcost-studio",
@@ -10,14 +8,20 @@ export const projectPreviews: Project[] = [
     "category": "",
     "tagline": "Room planning, cabinet layouts and material estimating.",
     "description": "",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Three.js",
+      "React Three Fiber"
+    ],
     "features": [
       "Room planning",
       "Cabinet sizing",
       "Material estimates",
       "Manufacturing project export"
     ],
-    "githubUrl": "",
+    "githubUrl": "https://github.com/siamfahad/buildcost-studio",
     "liveUrl": "https://buildcost-planner.vercel.app/",
     "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/buildcost-studio/120e76da-0323-446c-b00a-29ed9df4821d.webp",
     "images": [
@@ -96,15 +100,21 @@ export const projectPreviews: Project[] = [
     "category": "",
     "tagline": "Furniture manufacturing CAD/CAM and CNC programming workflows.",
     "description": "",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Three.js",
+      "React Three Fiber"
+    ],
     "features": [
       "Editable CAD geometry",
       "Sheet nesting",
       "Toolpath simulation",
       "G-code export"
     ],
-    "githubUrl": "",
-    "liveUrl": "",
+    "githubUrl": "https://github.com/siamfahad/millforge-cam",
+    "liveUrl": "https://millforge-cam.vercel.app/",
     "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/millforge-cam/03b246fc-bdec-4b6c-abe2-322adf637b54.webp",
     "images": [
       {
@@ -314,13 +324,17 @@ export const projectPreviews: Project[] = [
     "category": "",
     "tagline": "Privacy-first multilingual translation using on-device neural inference.",
     "description": "",
-    "technologies": [],
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Transformers.js"
+    ],
     "features": [
       "Multilingual translation",
       "On-device inference",
       "Speech tools"
     ],
-    "githubUrl": "",
+    "githubUrl": "https://github.com/siamfahad/linguacore-ai",
     "liveUrl": "https://linguacore-ai.vercel.app/",
     "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/linguacore-ai/0481af14-da21-421f-955d-70cb786c7e50.webp",
     "images": [
@@ -369,12 +383,16 @@ export const projectPreviews: Project[] = [
     "category": "",
     "tagline": "Inventory management application.",
     "description": "",
-    "technologies": [],
+    "technologies": [
+      "JavaScript",
+      "PostgreSQL",
+      "Neon"
+    ],
     "features": [
       "Inventory management"
     ],
-    "githubUrl": "",
-    "liveUrl": "",
+    "githubUrl": "https://github.com/siamfahad/stockpilot",
+    "liveUrl": "https://stockpilot-siam.vercel.app/",
     "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/stockpilot/6ef9bfdc-7005-4b5d-a6cd-fa37c2a145a4.webp",
     "images": [
       {
@@ -410,12 +428,17 @@ export const projectPreviews: Project[] = [
     "category": "",
     "tagline": "SQL exploration and query workflows.",
     "description": "",
-    "technologies": [],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "SQL.js",
+      "CodeMirror"
+    ],
     "features": [
       "SQL query workspace"
     ],
-    "githubUrl": "",
-    "liveUrl": "",
+    "githubUrl": "https://github.com/siamfahad/querylab-sql",
+    "liveUrl": "https://querylab-workbench.vercel.app/",
     "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/querylab/2ea76197-8b33-4e9d-8ed9-621cab68d4f3.webp",
     "images": [
       {
@@ -435,6 +458,345 @@ export const projectPreviews: Project[] = [
     "featured": false,
     "published": true,
     "order": 4,
+    "createdAt": 0,
+    "updatedAt": 0
+  },
+  {
+    "id": "preview-built-wright",
+    "title": "Built Wright",
+    "slug": "built-wright",
+    "category": "",
+    "tagline": "Custom cabinetry and construction.",
+    "description": "",
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Cloudinary"
+    ],
+    "features": [],
+    "githubUrl": "https://github.com/siamfahad/built-wright-construction-inc",
+    "liveUrl": "https://builtwrightconstructioninc.ca/",
+    "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/405b1491-10d6-422a-965d-508a0d062998.webp",
+    "images": [
+      {
+        "id": "4c26b226-ff84-43e6-80f6-4038b51802ff",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/4c26b226-ff84-43e6-80f6-4038b51802ff.webp",
+        "path": "storage/projects/built-wright/4c26b226-ff84-43e6-80f6-4038b51802ff.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "9b8d7128-25ae-4548-ac12-91248699f294",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/9b8d7128-25ae-4548-ac12-91248699f294.webp",
+        "path": "storage/projects/built-wright/9b8d7128-25ae-4548-ac12-91248699f294.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "9be77246-0456-4ef1-9b68-604e72b5f6f7",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/9be77246-0456-4ef1-9b68-604e72b5f6f7.webp",
+        "path": "storage/projects/built-wright/9be77246-0456-4ef1-9b68-604e72b5f6f7.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "a54be694-8e5a-4af7-a89f-f476bf9b7622",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/a54be694-8e5a-4af7-a89f-f476bf9b7622.webp",
+        "path": "storage/projects/built-wright/a54be694-8e5a-4af7-a89f-f476bf9b7622.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "b5aff1d4-9166-47bb-8b3f-0ff6ca628d4e",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/b5aff1d4-9166-47bb-8b3f-0ff6ca628d4e.webp",
+        "path": "storage/projects/built-wright/b5aff1d4-9166-47bb-8b3f-0ff6ca628d4e.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "bd0fe571-3598-4ecf-8ecd-4c51ffaae73d",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/bd0fe571-3598-4ecf-8ecd-4c51ffaae73d.webp",
+        "path": "storage/projects/built-wright/bd0fe571-3598-4ecf-8ecd-4c51ffaae73d.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "e3f48f52-9823-4724-adcd-8a0bb5c92c61",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/e3f48f52-9823-4724-adcd-8a0bb5c92c61.webp",
+        "path": "storage/projects/built-wright/e3f48f52-9823-4724-adcd-8a0bb5c92c61.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "f02024e4-0990-4f8e-bc7b-0d8164dc17ef",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/f02024e4-0990-4f8e-bc7b-0d8164dc17ef.webp",
+        "path": "storage/projects/built-wright/f02024e4-0990-4f8e-bc7b-0d8164dc17ef.webp",
+        "alt": "Built Wright screenshot"
+      },
+      {
+        "id": "f1271971-12c4-4f27-b590-e3d6a7728c52",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/built-wright/f1271971-12c4-4f27-b590-e3d6a7728c52.webp",
+        "path": "storage/projects/built-wright/f1271971-12c4-4f27-b590-e3d6a7728c52.webp",
+        "alt": "Built Wright screenshot"
+      }
+    ],
+    "year": "",
+    "featured": false,
+    "published": true,
+    "order": 5,
+    "createdAt": 0,
+    "updatedAt": 0
+  },
+  {
+    "id": "preview-https-firewook-vercel-app-utm-source-chatgpt-com",
+    "title": "Firewook",
+    "slug": "https-firewook-vercel-app-utm-source-chatgpt-com",
+    "category": "",
+    "tagline": "Web application portfolio project.",
+    "description": "",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "features": [],
+    "githubUrl": "https://github.com/siamfahad/firewook",
+    "liveUrl": "https://firewook.vercel.app/",
+    "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/21e03a6f-4af4-4ab0-a72d-6e0ac17d6267.webp",
+    "images": [
+      {
+        "id": "22090539-70d5-4a61-9676-4d1122459ac1",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/22090539-70d5-4a61-9676-4d1122459ac1.webp",
+        "path": "storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/22090539-70d5-4a61-9676-4d1122459ac1.webp",
+        "alt": "Firewook screenshot"
+      },
+      {
+        "id": "2a627d2b-d2d0-4ff4-b45d-427b16d9545c",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/2a627d2b-d2d0-4ff4-b45d-427b16d9545c.webp",
+        "path": "storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/2a627d2b-d2d0-4ff4-b45d-427b16d9545c.webp",
+        "alt": "Firewook screenshot"
+      },
+      {
+        "id": "b74d9973-5e2d-4b28-b690-cdfebbd838c3",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/b74d9973-5e2d-4b28-b690-cdfebbd838c3.webp",
+        "path": "storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/b74d9973-5e2d-4b28-b690-cdfebbd838c3.webp",
+        "alt": "Firewook screenshot"
+      },
+      {
+        "id": "bb83ce2b-7acf-41bf-ae8e-6e3384c934bb",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/bb83ce2b-7acf-41bf-ae8e-6e3384c934bb.webp",
+        "path": "storage/projects/https-firewook-vercel-app-utm-source-chatgpt-com/bb83ce2b-7acf-41bf-ae8e-6e3384c934bb.webp",
+        "alt": "Firewook screenshot"
+      }
+    ],
+    "year": "",
+    "featured": false,
+    "published": true,
+    "order": 6,
+    "createdAt": 0,
+    "updatedAt": 0
+  },
+  {
+    "id": "preview-nct-scheduling-hub-3-0",
+    "title": "NCT Scheduling Hub 3.0",
+    "slug": "nct-scheduling-hub-3-0",
+    "category": "",
+    "tagline": "Scheduling and calendar workflows.",
+    "description": "",
+    "technologies": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Firebase"
+    ],
+    "features": [],
+    "githubUrl": "https://github.com/siamfahad/NCT-scheduling-hub-3.0",
+    "liveUrl": "https://nct-scheduling-hub.vercel.app/",
+    "coverImage": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/1680199f-eb10-442b-8aae-295c9fca827d.webp",
+    "images": [
+      {
+        "id": "265c5bf6-6224-4cdf-afe7-780e4fa0977b",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/265c5bf6-6224-4cdf-afe7-780e4fa0977b.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/265c5bf6-6224-4cdf-afe7-780e4fa0977b.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "29e03469-3897-4126-b613-ca71f879c834",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/29e03469-3897-4126-b613-ca71f879c834.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/29e03469-3897-4126-b613-ca71f879c834.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "325cc476-ad30-41a8-9a8d-98084d99e524",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/325cc476-ad30-41a8-9a8d-98084d99e524.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/325cc476-ad30-41a8-9a8d-98084d99e524.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "3526b1d4-d934-44db-8442-d672edb94dd8",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/3526b1d4-d934-44db-8442-d672edb94dd8.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/3526b1d4-d934-44db-8442-d672edb94dd8.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "45d71589-e59d-4370-b94c-328c549802f8",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/45d71589-e59d-4370-b94c-328c549802f8.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/45d71589-e59d-4370-b94c-328c549802f8.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "49f16371-551c-4a50-8574-76025d1602ff",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/49f16371-551c-4a50-8574-76025d1602ff.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/49f16371-551c-4a50-8574-76025d1602ff.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "4ff3c6fb-63c9-44a8-9389-e752631d9f4b",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/4ff3c6fb-63c9-44a8-9389-e752631d9f4b.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/4ff3c6fb-63c9-44a8-9389-e752631d9f4b.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "503e8b08-feaa-4d20-b89a-c438905b5537",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/503e8b08-feaa-4d20-b89a-c438905b5537.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/503e8b08-feaa-4d20-b89a-c438905b5537.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "5a06d53c-b8d2-4c3e-9c8d-0508cc524ce6",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/5a06d53c-b8d2-4c3e-9c8d-0508cc524ce6.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/5a06d53c-b8d2-4c3e-9c8d-0508cc524ce6.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "60b7bd04-0068-4128-ad00-8a7bb4dc217f",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/60b7bd04-0068-4128-ad00-8a7bb4dc217f.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/60b7bd04-0068-4128-ad00-8a7bb4dc217f.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "6e79763f-7d03-481b-a932-387a8d08f96e",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/6e79763f-7d03-481b-a932-387a8d08f96e.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/6e79763f-7d03-481b-a932-387a8d08f96e.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "7b12464e-8ca1-4baf-93b0-7144008f8e36",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/7b12464e-8ca1-4baf-93b0-7144008f8e36.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/7b12464e-8ca1-4baf-93b0-7144008f8e36.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "7b82716b-3b57-41a5-ab9b-1099377802f0",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/7b82716b-3b57-41a5-ab9b-1099377802f0.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/7b82716b-3b57-41a5-ab9b-1099377802f0.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "7c776fae-5cbd-4392-b9c0-8d41a3976706",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/7c776fae-5cbd-4392-b9c0-8d41a3976706.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/7c776fae-5cbd-4392-b9c0-8d41a3976706.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "9b4f036a-967b-4e2b-9820-a9a55fdf728f",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/9b4f036a-967b-4e2b-9820-a9a55fdf728f.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/9b4f036a-967b-4e2b-9820-a9a55fdf728f.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "9cb7ccef-fdac-424c-a9c2-ad0be539225c",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/9cb7ccef-fdac-424c-a9c2-ad0be539225c.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/9cb7ccef-fdac-424c-a9c2-ad0be539225c.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "ab764cff-92f4-4eaa-9731-1946790e20e8",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/ab764cff-92f4-4eaa-9731-1946790e20e8.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/ab764cff-92f4-4eaa-9731-1946790e20e8.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "b23e5ef6-3808-4ebe-a3d4-8d6c28b4f12f",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/b23e5ef6-3808-4ebe-a3d4-8d6c28b4f12f.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/b23e5ef6-3808-4ebe-a3d4-8d6c28b4f12f.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "b7dcffea-5b75-4c7d-9ae1-997a1210c42d",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/b7dcffea-5b75-4c7d-9ae1-997a1210c42d.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/b7dcffea-5b75-4c7d-9ae1-997a1210c42d.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "b9345bdf-769b-45a5-a0a9-037fdc7833d3",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/b9345bdf-769b-45a5-a0a9-037fdc7833d3.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/b9345bdf-769b-45a5-a0a9-037fdc7833d3.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "c0abee7d-6d5c-4730-abfb-dd57a26b261f",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/c0abee7d-6d5c-4730-abfb-dd57a26b261f.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/c0abee7d-6d5c-4730-abfb-dd57a26b261f.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "c631b163-6556-48c0-b089-092c6d842946",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/c631b163-6556-48c0-b089-092c6d842946.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/c631b163-6556-48c0-b089-092c6d842946.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "c7938604-49aa-41f3-b17d-d691b0af8183",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/c7938604-49aa-41f3-b17d-d691b0af8183.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/c7938604-49aa-41f3-b17d-d691b0af8183.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "cfbb9419-b290-416b-a724-144e8c28db3d",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/cfbb9419-b290-416b-a724-144e8c28db3d.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/cfbb9419-b290-416b-a724-144e8c28db3d.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "d56f5dc8-75e7-4931-969f-e5ffd80d8db1",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/d56f5dc8-75e7-4931-969f-e5ffd80d8db1.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/d56f5dc8-75e7-4931-969f-e5ffd80d8db1.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "d6d6fc31-77c7-4cd1-b90f-5451af4e0a40",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/d6d6fc31-77c7-4cd1-b90f-5451af4e0a40.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/d6d6fc31-77c7-4cd1-b90f-5451af4e0a40.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "ddd234c4-ea40-471c-b48f-50c0c37719e4",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/ddd234c4-ea40-471c-b48f-50c0c37719e4.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/ddd234c4-ea40-471c-b48f-50c0c37719e4.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "e6c5a0d0-1245-4fc5-9b06-a92d1a7c7eeb",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/e6c5a0d0-1245-4fc5-9b06-a92d1a7c7eeb.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/e6c5a0d0-1245-4fc5-9b06-a92d1a7c7eeb.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "f201d5f6-d012-40ba-bb24-721e9ca51377",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/f201d5f6-d012-40ba-bb24-721e9ca51377.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/f201d5f6-d012-40ba-bb24-721e9ca51377.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      },
+      {
+        "id": "f7ea4a02-060f-4cac-a126-616c7c9f82c4",
+        "url": "https://raw.githubusercontent.com/siamfahad/fahad-portfolio/main/storage/projects/nct-scheduling-hub-3-0/f7ea4a02-060f-4cac-a126-616c7c9f82c4.webp",
+        "path": "storage/projects/nct-scheduling-hub-3-0/f7ea4a02-060f-4cac-a126-616c7c9f82c4.webp",
+        "alt": "NCT Scheduling Hub 3.0 screenshot"
+      }
+    ],
+    "year": "",
+    "featured": false,
+    "published": true,
+    "order": 7,
     "createdAt": 0,
     "updatedAt": 0
   }
